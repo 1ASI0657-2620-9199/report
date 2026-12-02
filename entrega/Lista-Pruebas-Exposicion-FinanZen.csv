@@ -1,0 +1,17 @@
+﻿ID;Área;Prueba;Acción;Resultado esperado;Evidencia a mostrar
+APP-01;Panel web;Ingreso y resumen;Cuenta nueva: registrar ingreso S/ 1,000 en el mes actual.;"Ingresos y balance S/ 1,000; un movimiento.";Resumen y respuesta HTTP.
+APP-02;Presupuestos;Crear límite mensual;Alimentación, límite S/ 100, aviso al 80 %.;Presupuesto creado, gasto inicial 0 %.;Pantalla Presupuestos.
+APP-03;Flujo de eventos;Gasto y alerta preventiva;Registrar gasto de S/ 85 en Alimentación.;"Balance S/ 915; presupuesto 85 %; alerta al superar 80 %.";Resumen, Presupuestos y Alertas.
+APP-04;Flujo de eventos;Superar presupuesto;Registrar otro gasto de S/ 20 en Alimentación.;"Gasto total S/ 105; balance S/ 895; alerta de límite alcanzado.";Presupuesto 105 % y bandeja.
+APP-05;Alertas;Marcar como leída;Marcar un aviso como leído y abrir el filtro Sin leer.;El aviso se conserva en Todas y sale de Sin leer.;Bandeja y contador.
+APP-06;IoT;Normalización de lectura;"Crear medidor simulado, límite 20 kWh, tarifa 0.75; enviar 15000 Wh.";15 kWh, costo estimado S/ 11.25 y una lectura.;Dispositivos y Telemetry API.
+APP-07;IoT;Lectura repetida;Pulsar Reenviar última lectura desde el mismo navegador.;Se mantienen 15 kWh y una lectura única.;Contador e historial.
+APP-08;IoT y finanzas;Alerta de consumo y separación;Enviar otra lectura de 10000 Wh y volver a Resumen.;"25 kWh, estimación S/ 18.75, dos lecturas, alerta; balance sigue S/ 895.";Dispositivos, Alertas y Resumen.
+APP-09;Reportes;Consulta semanal;Elegir la semana que contiene los movimientos anteriores.;Ingresos S/ 1,000, gastos S/ 105, balance S/ 895.;Reporte semanal.
+API-01;Backend;Health y OpenAPI;Abrir /services/{financial,budgets,notifications,devices}/health y /docs.;Cuatro HTTP 200, status ok, transporte kafka y Swagger accesible.;Swagger y terminal CMD/VS Code.
+API-02;Backend;Idempotencia HTTP;"Otra identidad: mismo POST y misma Idempotency-Key dos veces; luego cambiar monto.";"Primera creación 201; repetición 200 y mismo id; cambio de contenido 409.";Swagger o Postman.
+API-03;Backend;Validación de entrada;Otra identidad: intentar registrar un monto negativo.;"HTTP 422; no se crea movimiento.";Swagger o Postman.
+API-04;Backend;Separación por identidad;Consultar los movimientos con dos valores distintos de X-User-Id.;Cada identidad recibe sus propios registros.;"Dos peticiones en Postman; identidad demo."
+INF-01;Docker y broker;Arquitectura en ejecución;docker compose ps --all y listar topics de Kafka.;"Seis servicios healthy; dos inicializadores Exited (0); topics de aplicación y DLQ.";Terminal CMD o VS Code.
+INF-02;Integración;Suite Docker y Kafka;Ejecutar scripts/verify_docker.py sin --faults.;Comprueba eventos, reentrega, Outbox, telemetría, mensaje inválido/DLQ y volúmenes separados.;Salida real y reports/docker/verification.json.
+ACC-01;Acceso externo;Computadora del profesor;Abrir la URL compartida desde otro equipo o un celular con datos móviles.;Panel, APIs y flujo gasto · alerta funcionan desde ese equipo.;Navegador externo y prueba completa.
