@@ -86,6 +86,9 @@ verificación. El PDF conserva la tabla de versiones de la fuente original.
     [Word editable](entrega/Manual-Demostracion-FinanZen.docx) y
     [guion breve](entrega/Guion-Demostracion-FinanZen.txt): recorrido de la app,
     cuentas de ensayo y explicación para la presentación.
+15. [Lista de pruebas para exposición](entrega/Lista-Pruebas-Exposicion-FinanZen.pdf)
+    y [CSV para Excel](entrega/Lista-Pruebas-Exposicion-FinanZen.csv): 16 casos con
+    resultados esperados y opciones de acceso desde la computadora del profesor.
 
 ## Criterio de actualización
 
