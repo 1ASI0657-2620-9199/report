@@ -23,6 +23,8 @@ from docx.shared import Inches, Pt
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parents[1]
 CHAPTER = ROOT / "capitulos/05-implementacion.md"
 OUTPUT = ROOT / "entrega/FinanZen-Reporte-Actualizado.docx"
