@@ -47,8 +47,3 @@ Incluye 16 pruebas de panel, APIs, eventos, IoT, Docker y acceso desde otro equi
 con acciones y resultados esperados. La revisión del 2 de diciembre de 2026
 confirma el funcionamiento local del panel y los cuatro health checks. El
 documento explica las opciones de URL temporal y alojamiento en un servidor.
-
-Para que el profesor pueda acceder después de la exposición con la laptop del
-equipo apagada, se requiere alojar el stack en un servidor independiente,
-conservar los volúmenes y publicar una dirección estable con HTTPS. El panel y
-las APIs de la revisión local ya están ejecutándose en Docker.
