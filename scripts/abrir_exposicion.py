@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 import subprocess
 
+import utils.transport
+import utils.session
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'https://finanzen-2620-9199.eastus2.cloudapp.azure.com'
 LOCAL = Path(os.environ['LOCALAPPDATA'])
@@ -30,9 +32,12 @@ def main(open_guide=True):
     subprocess.Popen([str(chrome), '--new-window', portal], env=env,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     code = LOCAL / 'Programs/Microsoft VS Code/Code.exe'
-    files = ['back/compose.yaml', 'back/requirements-kafka.txt', 'back/app/repository.py:65',
+    files = ['back/compose.yaml', 'back/Dockerfile', 'back/requirements.txt',
+             'back/requirements-kafka.txt', 'back/app/repository.py:65',
              'back/app/eventing.py:71', 'back/app/kafka_transport.py:115',
-             'back/services/devices/adapters.py:13', 'back/services/notifications/repository.py:132',
+             'back/services/budgets/repository.py:95', 'back/services/devices/repository.py:93',
+             'back/services/devices/models.py', 'back/services/devices/adapters.py:13',
+             'back/services/notifications/repository.py:132',
              'back/tests/test_sprint_2_3.py:212', 'front/app.js',
              'report/entrega/Guion-Exposicion-FinanZen-Sin-C4.txt']
     if code.is_file():
