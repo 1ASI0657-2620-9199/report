@@ -111,7 +111,7 @@ lo propuesto de lo implementado.
 **Despliegue Azure verificado el 3 de diciembre de 2026:**
 [abrir FinanZen](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/).
 Frontend, cuatro APIs, Kafka y HTTPS se ejecutan en `rg-finanzen-cloud`.
-[Evidencias cloud](evidencias/cloud-azure/README.md): CMD, cuatro Swagger públicos,
+[Evidencias cloud](evidencias/cloud-azure/README.md): portal Azure, CMD, cuatro Swagger públicos,
 Postman Desktop, presupuesto al 90 %, notificación delivered y telemetría
 1500 Wh → 1.5 kWh sin duplicados. Se aprobaron las 17 pruebas de la colección
 contra Azure y el recorrido automatizado del frontend en escritorio y móvil.

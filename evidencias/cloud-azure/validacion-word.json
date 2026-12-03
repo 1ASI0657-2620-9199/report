@@ -1,12 +1,20 @@
 {
-  "source_document_sha256": "b1986d5d27b2c26153008bd5ca310495f907d56541aa77ab14df645b779f639b",
-  "updated_document_sha256": "f7c7d51141c17d357c28afab4f3b0bb4251b775382ce603b5b19aed6c26f066b",
-  "original_media_count": 52,
-  "updated_media_count": 66,
+  "source_document_sha256": "f7c7d51141c17d357c28afab4f3b0bb4251b775382ce603b5b19aed6c26f066b",
+  "updated_document_sha256": "05b99786656d9abacfdc8d4e06e2962f46a6f9996eadab88ebce68ccf58c86a3",
+  "original_media_count": 66,
+  "updated_media_count": 70,
   "earlier_body_elements_preserved": true,
   "original_media_preserved_byte_for_byte": true,
   "section": "5.4. Cloud Architecture Deployment",
   "pictures_inserted": [
+    {
+      "path": "evidencias/cloud-azure/ui/01-portal-grupo-recursos.png",
+      "sha256": "efa36c117037f60048cfd9bca6868861e195cc7b490e645f0787908b3e2fce27"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/07-portal-infraestructura.png",
+      "sha256": "39e2944b81379c8b0bf1833d50a6f86530aa42d6a0e4b0aec2967b32b6418550"
+    },
     {
       "path": "evidencias/cloud-azure/cmd/01-recursos-azure.png",
       "sha256": "c5701be0527265fd42e0da0bfe0b04c8c3692a14acf2500bfb4e6f30c66eb564"
@@ -14,6 +22,14 @@
     {
       "path": "evidencias/cloud-azure/cmd/02-configuracion-cloud.png",
       "sha256": "65336b398210e1e42417ea666e1241f891adc6865288e7e2ac01d691d58ffd99"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/02-portal-implementacion.png",
+      "sha256": "0db81fbbf30a6a54b373871e64b244f84e5934ce6d50421dd94a8e141e80dec6"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/03-portal-vm-running.png",
+      "sha256": "b77fcd2846796a4f660982e812f4424d8a4c181111a29d723ee470c003bc3df4"
     },
     {
       "path": "evidencias/cloud-azure/cmd/03-contenedores-cloud.png",

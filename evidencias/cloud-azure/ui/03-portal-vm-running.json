@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T12:37:38.308753-05:00",
+  "window_title": "finanzen-vm - Microsoft Azure - Google Chrome",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "b77fcd2846796a4f660982e812f4424d8a4c181111a29d723ee470c003bc3df4",
+  "image_edited": false,
+  "ai_image_generation": false
+}

@@ -1,5 +1,6 @@
 """Append section 5.4 and its actual screenshots while preserving the earlier report."""
 from pathlib import Path
+import argparse
 import json
 import re
 
@@ -66,15 +67,32 @@ def render(document, lines):
     return images
 
 
-def main():
+def main(refresh=False):
     source = CHAPTER.read_text(encoding='utf-8').splitlines()
     lines = source[source.index(START):]
     document = Document(REPORT)
-    assert not any(p.text == START[3:] for p in document.paragraphs), 'Section 5.4 already exists.'
-    old_body = [etree.tostring(x) for x in document._element.body if not x.tag.endswith('sectPr')]
+    matches = [p for p in document.paragraphs if p.text == START[3:]]
+    assert len(matches) <= 1, 'More than one section 5.4 exists.'
+    assert not matches or refresh, 'Section 5.4 already exists; use --refresh to update that section only.'
+    body = document._element.body
+    section_start = list(body).index(matches[0]._p) if matches else len(body) - 1
+    old_body = [etree.tostring(x) for x in list(body)[:section_start] if not x.tag.endswith('sectPr')]
     old_media = media(REPORT)
     old_hash = digest(REPORT.read_bytes())
-    document.add_page_break()
+    if matches:
+        # This source places 5.4 last. Refuse to remove any later major section.
+        after_heading = False
+        for paragraph in document.paragraphs:
+            if paragraph._p is matches[0]._p:
+                after_heading = True
+                continue
+            if after_heading:
+                assert paragraph.style.name not in ('Heading 1', 'Heading 2'), 'A later section must be preserved.'
+        for element in list(body)[section_start:]:
+            if not element.tag.endswith('sectPr'):
+                body.remove(element)
+    else:
+        document.add_page_break()
     images = render(document, lines)
     remaining = iter(document._element.body)
     for old in old_body:
@@ -105,4 +123,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--refresh', action='store_true')
+    main(parser.parse_args().refresh)

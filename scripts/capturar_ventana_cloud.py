@@ -31,10 +31,15 @@ def capture(title, name):
         except Exception:
             pass
         time.sleep(1)
+        window_title = win32gui.GetWindowText(hwnd)
+        if title not in window_title:
+            raise RuntimeError('The active tab changed before the capture. Retry the intended view.')
         rectangle = win32gui.GetWindowRect(hwnd)
         output = OUTPUT / (name + '.png')
         OUTPUT.mkdir(parents=True, exist_ok=True)
         picture = ImageGrab.grab(bbox=rectangle, all_screens=True)
+        if win32gui.GetWindowText(hwnd) != window_title:
+            raise RuntimeError('The active tab changed during the capture. Retry the intended view.')
         picture.save(output)
         metadata = {'captured_at': datetime.now(ZoneInfo('America/Lima')).isoformat(),
                     'window_title': win32gui.GetWindowText(hwnd), 'window_class': win32gui.GetClassName(hwnd),

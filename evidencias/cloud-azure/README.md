@@ -8,18 +8,19 @@ Despliegue y comprobaciones del **3 de diciembre de 2026**, America/Lima.
 
 | Evidencia solicitada | Archivos de esta entrega |
 | --- | --- |
-| 1. Recurso o grupo creado en Azure | [CMD: grupo, VM y recursos](cmd/01-recursos-azure.png), [inventario Azure](recursos.json) |
+| 1. Recurso o grupo creado en Azure | [Portal: grupo y seis recursos](ui/01-portal-grupo-recursos.png), [CMD](cmd/01-recursos-azure.png), [inventario Azure](recursos.json) |
 | 2. Configuración del backend y contenedores | [CMD: commits, imágenes y volúmenes](cmd/02-configuracion-cloud.png), [configuración consultada](configuracion.json) |
-| 3. Deployment y servicios funcionando | [CMD: contenedores running/healthy](cmd/03-contenedores-cloud.png), [logs](cmd/05-logs-cloud.png), [health checks](cmd/04-health-openapi-cloud.png) |
+| 3. Deployment y servicios funcionando | [Portal: implementación exitosa](ui/02-portal-implementacion.png), [VM en ejecución](ui/03-portal-vm-running.png), [CMD: contenedores running/healthy](cmd/03-contenedores-cloud.png), [logs](cmd/05-logs-cloud.png), [health checks](cmd/04-health-openapi-cloud.png) |
 | 4. Swagger público con URL visible | [Financial](ui/04a-swagger-financial.png), [Budget](ui/04b-swagger-budgets.png), [Notification](ui/04c-swagger-notifications.png), [Devices](ui/04d-swagger-devices.png) |
 | 5. Sprint 2 desde Postman Desktop en cloud | [Presupuesto 90 %](ui/05a-postman-presupuesto-90.png), [notificación delivered](ui/05b-postman-notificacion-delivered.png) |
 | 6. Sprint 3 desde Postman Desktop en cloud | [Dispositivo activo](ui/06a-postman-dispositivo-activo.png), [1500 Wh a 1.5 kWh](ui/06b-postman-1500Wh-1_5kWh.png), [duplicado ignorado](ui/06c-postman-duplicado-ignorado.png) |
-| 7. Inventario final de infraestructura cloud | [Grupo y seis recursos de Azure](cmd/01-recursos-azure.png), [VM activa](cmd/03-contenedores-cloud.png) |
+| 7. Inventario final de infraestructura cloud | [Visualizador del portal: infraestructura final](ui/07-portal-infraestructura.png), [grupo y seis recursos](ui/01-portal-grupo-recursos.png) |
 | Frontend desplegado | [Resumen](ui/08-front-dashboard.png), [presupuestos](ui/08-front-budgets.png), [alertas](ui/08-front-notifications.png), [dispositivos](ui/08-front-devices.png) |
 
-Las vistas de infraestructura de este paquete se obtuvieron con **Azure CLI en
-CMD**. El [portal del grupo de recursos](https://portal.azure.com/#resource/subscriptions/2f4aa786-de8d-4cf5-8d24-7cfefa39d332/resourceGroups/rg-finanzen-cloud/overview)
-permite consultar esos mismos recursos con una cuenta autorizada.
+Las vistas de infraestructura incluyen capturas del **portal real de Microsoft
+Azure** y consultas con **Azure CLI en CMD**. El [portal del grupo de recursos](https://portal.azure.com/#resource/subscriptions/2f4aa786-de8d-4cf5-8d24-7cfefa39d332/resourceGroups/rg-finanzen-cloud/overview)
+permite consultar esos mismos recursos con una cuenta autorizada. La figura
+principal es el [visualizador de los seis recursos](ui/07-portal-infraestructura.png).
 
 Los screenshots de Swagger y frontend muestran **Chrome real y su barra de URL**;
 las pruebas visuales usan **Postman Desktop real**, modo Lightweight API Client.

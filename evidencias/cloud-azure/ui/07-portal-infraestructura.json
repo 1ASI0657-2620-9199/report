@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T12:38:45.335106-05:00",
+  "window_title": "rg-finanzen-cloud - Microsoft Azure - Google Chrome",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "39e2944b81379c8b0bf1833d50a6f86530aa42d6a0e4b0aec2967b32b6418550",
+  "image_edited": false,
+  "ai_image_generation": false
+}

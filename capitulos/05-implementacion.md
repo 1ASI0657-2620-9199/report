@@ -505,11 +505,19 @@ el grupo de seguridad de red. La VM **`finanzen-vm`**, de tamaño
 **Standard_B2s** (2 vCPU y 4 GiB de RAM), ejecuta Ubuntu 24.04 LTS y Docker.
 Azure informó `Provisioning succeeded` y `VM running`.
 
+![Portal Azure: grupo FinanZen, suscripción estudiantil y seis recursos creados](../evidencias/cloud-azure/ui/01-portal-grupo-recursos.png)
+
+El visualizador del portal muestra la VM conectada a su disco y a la interfaz
+de red; esta última se relaciona con la red virtual, el NSG y la IP pública.
+Esta es la vista principal de la infraestructura desplegada para el apartado 5.4.
+
+![Infraestructura final de FinanZen en el visualizador real del portal Azure](../evidencias/cloud-azure/ui/07-portal-infraestructura.png)
+
 ![Infraestructura real de FinanZen en Azure: grupo, VM activa y seis recursos consultados desde CMD](../evidencias/cloud-azure/cmd/01-recursos-azure.png)
 
-La figura anterior es la vista de inventario obtenida mediante Azure CLI en
-CMD. El [inventario JSON de Azure](../evidencias/cloud-azure/recursos.json)
-conserva los nombres y tipos de los recursos. La misma infraestructura puede
+La consulta mediante Azure CLI en CMD complementa las vistas del portal.
+El [inventario JSON de Azure](../evidencias/cloud-azure/recursos.json)
+conserva los nombres y tipos de los recursos. La infraestructura puede
 consultarse en el [grupo de recursos del portal Azure](https://portal.azure.com/#resource/subscriptions/2f4aa786-de8d-4cf5-8d24-7cfefa39d332/resourceGroups/rg-finanzen-cloud/overview)
 con una cuenta autorizada en esa suscripción.
 
@@ -528,6 +536,11 @@ documentación y pruebas conservan esos archivos de ejecución.
 
 ![Configuración consultada en la VM: commits, imágenes, volúmenes y dominio público](../evidencias/cloud-azure/cmd/02-configuracion-cloud.png)
 
+Azure registra la implementación de la VM como **Realizado correctamente**.
+La captura del portal conserva ese resultado y la fecha de aprovisionamiento.
+
+![Portal Azure: implementación de la VM finalizada correctamente](../evidencias/cloud-azure/ui/02-portal-implementacion.png)
+
 La entrada pública permite TCP 80 y 443. Las APIs y Kafka se comunican mediante
 la red Docker; los puertos 8000 y 9092 no están publicados en Internet. Caddy
 2.11.9 proporciona HTTPS, Nginx 1.28 sirve el frontend y distribuye las rutas,
@@ -541,6 +554,8 @@ nodo de demostración con persistencia por servicio en volúmenes independientes
 Notification, Device Integration, Kafka, Nginx y Caddy. Los seis primeros
 informan `healthy`; Caddy permanece `running`. Los dos inicializadores de
 Kafka terminaron con código 0.
+
+![Portal Azure: VM en ejecución con Ubuntu, tamaño, IP pública y DNS de FinanZen](../evidencias/cloud-azure/ui/03-portal-vm-running.png)
 
 ![CMD: contenedores ejecutándose en Azure y tareas de inicialización finalizadas](../evidencias/cloud-azure/cmd/03-contenedores-cloud.png)
 
