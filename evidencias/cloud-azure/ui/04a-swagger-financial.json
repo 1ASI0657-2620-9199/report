@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T12:00:02.798407-05:00",
+  "window_title": "FinanZen Financial Records Service - Swagger UI - Google Chrome",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "211d98280666d894dad99ae17effbc5cfcf26700bb2637955ab608117f411655",
+  "image_edited": false,
+  "ai_image_generation": false
+}

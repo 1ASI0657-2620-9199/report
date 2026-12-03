@@ -488,3 +488,146 @@ docker compose logs --no-color --tail 6 financial-records budget-service notific
 La línea `Kafka message quarantined` de Budget corresponde al mensaje inválido enviado intencionadamente por el verificador para comprobar la DLQ. El [texto capturado de los logs](../evidencias/sprint-3/docker/07-logs-servicios.txt) permite examinar ese registro junto con las respuestas HTTP del escenario.
 
 Las nueve capturas se obtuvieron de una ventana **CMD (cmd.exe)** del equipo de desarrollo. El [índice de evidencias](../evidencias/sprint-3/docker/README.md) reúne las imágenes, las transcripciones de consola, los comandos ejecutados y los metadatos de captura.
+
+## 5.4. Cloud Architecture Deployment
+
+El **3 de diciembre de 2026** se desplegó FinanZen en **Microsoft Azure**, región
+**East US 2**, dentro de una suscripción **Azure for Students**. La aplicación
+pública es **[FinanZen en Azure](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/)**.
+El frontend y las cuatro APIs funcionan en la nube; el acceso no depende de la
+laptop del equipo. Las pruebas de este apartado utilizan esa URL HTTPS.
+
+### 5.4.1. Recursos y configuración
+
+El grupo **`rg-finanzen-cloud`** contiene seis recursos: la máquina virtual,
+su disco administrado, la red virtual, una interfaz de red, la IP pública y
+el grupo de seguridad de red. La VM **`finanzen-vm`**, de tamaño
+**Standard_B2s** (2 vCPU y 4 GiB de RAM), ejecuta Ubuntu 24.04 LTS y Docker.
+Azure informó `Provisioning succeeded` y `VM running`.
+
+![Infraestructura real de FinanZen en Azure: grupo, VM activa y seis recursos consultados desde CMD](../evidencias/cloud-azure/cmd/01-recursos-azure.png)
+
+La figura anterior es la vista de inventario obtenida mediante Azure CLI en
+CMD. El [inventario JSON de Azure](../evidencias/cloud-azure/recursos.json)
+conserva los nombres y tipos de los recursos. La misma infraestructura puede
+consultarse en el [grupo de recursos del portal Azure](https://portal.azure.com/#resource/subscriptions/2f4aa786-de8d-4cf5-8d24-7cfefa39d332/resourceGroups/rg-finanzen-cloud/overview)
+con una cuenta autorizada en esa suscripción.
+
+| Configuración publicada | Función en el despliegue |
+| --- | --- |
+| [deploy.ps1](https://github.com/1ASI0657-2620-9199/back/blob/4ba9f69f1e7cfa078d74f25e5205475c233b076d/deploy/azure/deploy.ps1) | Crea el grupo, NSG, red, IP con DNS, NIC y VM mediante Azure CLI. Requiere una suscripción activa con límite de gasto habilitado. |
+| [cloud-init.sh](https://github.com/1ASI0657-2620-9199/back/blob/4ba9f69f1e7cfa078d74f25e5205475c233b076d/deploy/azure/cloud-init.sh) | Instala Docker, descarga commits específicos de back y front e inicia Compose mediante systemd. |
+| [compose.yaml](https://github.com/1ASI0657-2620-9199/back/blob/4ba9f69f1e7cfa078d74f25e5205475c233b076d/compose.yaml) | Ejecuta las cuatro APIs independientes, Kafka y Nginx, con bases separadas por servicio. |
+| [compose.azure.yaml y Caddy](https://github.com/1ASI0657-2620-9199/back/tree/4ba9f69f1e7cfa078d74f25e5205475c233b076d/deploy/azure) | Añade la entrada HTTPS y certificados persistentes. Caddy reenvía las peticiones a Nginx. |
+
+El backend desplegado corresponde al commit **`4ba9f69f1e7cfa078d74f25e5205475c233b076d`**
+y los archivos del frontend al commit **`d4f5e8d06667297c25dd23dc40da0dd77bab5062`**.
+El [commit de configuración](https://github.com/1ASI0657-2620-9199/back/commit/4ba9f69f1e7cfa078d74f25e5205475c233b076d)
+se publicó en `main` antes de crear la VM. Las actualizaciones posteriores de
+documentación y pruebas conservan esos archivos de ejecución.
+
+![Configuración consultada en la VM: commits, imágenes, volúmenes y dominio público](../evidencias/cloud-azure/cmd/02-configuracion-cloud.png)
+
+La entrada pública permite TCP 80 y 443. Las APIs y Kafka se comunican mediante
+la red Docker; los puertos 8000 y 9092 no están publicados en Internet. Caddy
+2.11.9 proporciona HTTPS, Nginx 1.28 sirve el frontend y distribuye las rutas,
+y Kafka 4.1.2 transporta los eventos. La arquitectura desplegada usa un único
+nodo de demostración con persistencia por servicio en volúmenes independientes.
+
+### 5.4.2. Servicios activos, logs y salud
+
+`cloud-init` terminó con estado `done` y la unidad `finanzen.service` quedó
+`active`. Permanecen activos siete contenedores: Financial Records, Budget,
+Notification, Device Integration, Kafka, Nginx y Caddy. Los seis primeros
+informan `healthy`; Caddy permanece `running`. Los dos inicializadores de
+Kafka terminaron con código 0.
+
+![CMD: contenedores ejecutándose en Azure y tareas de inicialización finalizadas](../evidencias/cloud-azure/cmd/03-contenedores-cloud.png)
+
+![CMD: health checks públicos HTTP 200 y OpenAPI de las cuatro APIs](../evidencias/cloud-azure/cmd/04-health-openapi-cloud.png)
+
+Los cuatro endpoints `/services/{servicio}/health` respondieron HTTP 200,
+`status: ok`, `transport: kafka` y todos sus workers activos. Los logs se
+obtuvieron de los contenedores que se ejecutan dentro de la VM mediante Azure
+Run Command, sin publicar credenciales ni claves privadas.
+
+![CMD: logs reales de las APIs ejecutadas en Azure](../evidencias/cloud-azure/cmd/05-logs-cloud.png)
+
+### 5.4.3. Documentación pública de las APIs
+
+Las cuatro aplicaciones publican su propia especificación OpenAPI y Swagger UI
+bajo el dominio HTTPS de Azure:
+
+| Microservicio | Swagger público |
+| --- | --- |
+| Financial Records | [Abrir Swagger](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/financial/docs) |
+| Budget | [Abrir Swagger](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/budgets/docs) |
+| Notification | [Abrir Swagger](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/notifications/docs) |
+| Device Integration | [Abrir Swagger](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/devices/docs) |
+
+![Swagger Financial Records en Chrome con URL cloud visible](../evidencias/cloud-azure/ui/04a-swagger-financial.png)
+
+![Swagger Device Integration en Chrome con URL cloud visible](../evidencias/cloud-azure/ui/04d-swagger-devices.png)
+
+Las [capturas adicionales de Budget y Notification](../evidencias/cloud-azure/README.md)
+completan la documentación visual de los cuatro servicios.
+
+### 5.4.4. Prueba de Sprint 2 en cloud
+
+Se creó un presupuesto de **S/100** con umbral de **90 %** y un gasto financiero
+de **S/90**. Financial Records confirmó el movimiento junto con su evento en
+Outbox. El consumidor de Budget actualizó el presupuesto a `spent: 90.00`,
+`percentage: 90.00` y `status: near_limit`. Notification recibió el evento de
+umbral y registró una notificación **`delivered`**, con un intento de entrega.
+
+![Postman Desktop: presupuesto actualizado al 90 por ciento mediante la API pública](../evidencias/cloud-azure/ui/05a-postman-presupuesto-90.png)
+
+![Postman Desktop: notificación delivered para el umbral del 90 por ciento](../evidencias/cloud-azure/ui/05b-postman-notificacion-delivered.png)
+
+La notificación corresponde al canal dentro de la aplicación. Repetir el
+movimiento con la misma `Idempotency-Key` devolvió el mismo identificador,
+HTTP 200 e `Idempotent-Replayed: true`, sin aumentar el gasto ni crear otra alerta.
+
+### 5.4.5. Prueba de Sprint 3 en cloud
+
+Se registró un dispositivo de fuente `simulator` con **`active: true`**.
+Una lectura de **1500 Wh** se almacenó como **1.5 kWh**. La primera petición
+respondió HTTP 201; su reenvío respondió HTTP 200 con el mismo identificador
+y la cabecera **`Idempotent-Replayed: true`**. El total permaneció en 1.5 kWh
+con una sola lectura. La telemetría no creó una transacción financiera.
+
+![Postman Desktop: dispositivo activo con una única lectura](../evidencias/cloud-azure/ui/06a-postman-dispositivo-activo.png)
+
+![Postman Desktop: reenvío de 1500 Wh y respuesta normalizada de 1.5 kWh](../evidencias/cloud-azure/ui/06b-postman-1500Wh-1_5kWh.png)
+
+![Postman Desktop: respuesta pública con idempotent-replayed true](../evidencias/cloud-azure/ui/06c-postman-duplicado-ignorado.png)
+
+La [colección publicada](https://github.com/1ASI0657-2620-9199/back/blob/main/postman/FinanZen-Cloud-Evidence.postman_collection.json)
+se ejecutó con Newman contra Azure: **17 peticiones y 17 aserciones aprobadas,
+sin fallas**. El [registro de respuestas y resultados](../evidencias/cloud-azure/pruebas-sprint-2-3.json)
+incluye los códigos 201/200, cuerpos recibidos, cabeceras de idempotencia y
+la identidad sintética `evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8`.
+Las capturas de Postman Desktop consultan esa misma identidad.
+
+### 5.4.6. Frontend y acceso para la exposición
+
+El profesor puede abrir la URL pública en su computadora. La cuenta inicial
+**`demo-user`**, periodo **diciembre de 2026**, contiene un ingreso de S/1500,
+un gasto de S/90, el presupuesto al 90 %, una alerta entregada y un medidor
+con 1.5 kWh. Todos son datos sintéticos de demostración.
+
+![Frontend público de FinanZen en Azure con datos de demostración](../evidencias/cloud-azure/ui/08-front-dashboard.png)
+
+![Frontend público: alerta de presupuesto generada por el flujo de eventos](../evidencias/cloud-azure/ui/08-front-notifications.png)
+
+La prueba automatizada del navegador se ejecutó contra Azure con la identidad
+`browser-40408694`. Verificó presupuestos, movimientos, alertas, recuperación
+idempotente tras perder una respuesta, dispositivos, lecturas, recomendaciones,
+reporte semanal y las cinco vistas móviles, sin errores JavaScript.
+
+La disponibilidad requiere que la VM esté encendida y la suscripción mantenga
+crédito. El límite de gasto estudiantil permanece habilitado. Este despliegue
+académico utiliza identidad demo mediante `X-User-Id`, un solo nodo y un solo
+broker; no ofrece autenticación de producción, alta disponibilidad ni backups
+externos. El [guion de exposición cloud](../entrega/Guion-Demostracion-Cloud-FinanZen.txt)
+reúne el acceso y el recorrido sugerido.

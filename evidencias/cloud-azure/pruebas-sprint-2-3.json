@@ -1,0 +1,721 @@
+{
+  "source": "Newman against public HTTPS Azure deployment",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 17,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 217.2941176470588,
+    "responseMin": 151,
+    "responseMax": 623,
+    "responseSd": 141.65025890463758,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1796316579726,
+    "completed": 1796316594803
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "01 Salud financial",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/financial/health",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ok",
+        "service": "financial",
+        "transport": "kafka",
+        "group_id": null,
+        "outbox": {
+          "pending": 0,
+          "dead_letters": 0
+        },
+        "published": 0,
+        "consumed": 0,
+        "dead_letters": 0,
+        "last_publish_at": null,
+        "last_consume_at": null,
+        "last_error": null,
+        "workers": {
+          "financial-outbox": true
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "HTTP 200 y trabajadores Kafka activos",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "02 Salud budgets",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/budgets/health",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ok",
+        "service": "budgets",
+        "transport": "kafka",
+        "group_id": "finanzen-budgets-v1",
+        "outbox": {
+          "pending": 0,
+          "dead_letters": 0
+        },
+        "published": 0,
+        "consumed": 0,
+        "dead_letters": 0,
+        "last_publish_at": null,
+        "last_consume_at": null,
+        "last_error": null,
+        "workers": {
+          "budgets-outbox": true,
+          "budgets-consumer": true
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "HTTP 200 y trabajadores Kafka activos",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "03 Salud notifications",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/notifications/health",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ok",
+        "service": "notifications",
+        "transport": "kafka",
+        "group_id": "finanzen-notifications-v1",
+        "outbox": {
+          "pending": 0,
+          "dead_letters": 0
+        },
+        "published": 0,
+        "consumed": 0,
+        "dead_letters": 0,
+        "last_publish_at": null,
+        "last_consume_at": null,
+        "last_error": null,
+        "workers": {
+          "notifications-outbox": true,
+          "notifications-consumer": true,
+          "notifications-delivery": true
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "HTTP 200 y trabajadores Kafka activos",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "04 Salud devices",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/devices/health",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "status": "ok",
+        "service": "devices",
+        "transport": "kafka",
+        "group_id": null,
+        "outbox": {
+          "pending": 0,
+          "dead_letters": 0
+        },
+        "published": 0,
+        "consumed": 0,
+        "dead_letters": 0,
+        "last_publish_at": null,
+        "last_consume_at": null,
+        "last_error": null,
+        "workers": {
+          "devices-outbox": true
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "HTTP 200 y trabajadores Kafka activos",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "05 Crear presupuesto al 90 por ciento",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/budgets",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "category": "food",
+        "month": "2026-12",
+        "currency": "PEN",
+        "limit_amount": "100.00",
+        "alert_threshold": 90
+      },
+      "status": 201,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "category": "food",
+        "month": "2026-12",
+        "currency": "PEN",
+        "limit_amount": "100.00",
+        "alert_threshold": 90,
+        "id": "50c78d23-002c-481b-9432-05aaf238b1a4",
+        "spent": "0",
+        "remaining": "100.00",
+        "percentage": "0.00",
+        "status": "on_track",
+        "revision": 1,
+        "created_at": "2026-12-03T16:49:44.800692Z"
+      },
+      "assertions": [
+        {
+          "assertion": "Presupuesto de 100 PEN con umbral 90",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "06 Registrar gasto de 90 PEN",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/transactions",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "expense-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": {
+        "account_id": "cash-account",
+        "type": "expense",
+        "amount": "90.00",
+        "currency": "PEN",
+        "category": "food",
+        "occurred_at": "2026-12-03T16:49:40.349Z",
+        "description": "Prueba de presupuesto al 90 %"
+      },
+      "status": 201,
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Idempotent-Replayed": "false"
+      },
+      "response": {
+        "account_id": "cash-account",
+        "type": "expense",
+        "amount": "90.00",
+        "currency": "PEN",
+        "category": "food",
+        "occurred_at": "2026-12-03T16:49:40.349000Z",
+        "description": "Prueba de presupuesto al 90 %",
+        "id": "9791b45b-14d3-4900-9d31-9f7632325261",
+        "user_id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "created_at": "2026-12-03T16:49:45.629263Z"
+      },
+      "assertions": [
+        {
+          "assertion": "Movimiento creado",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "07 Presupuesto actualizado al 90 por ciento",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/budgets?month=2026-12&currency=PEN",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": [
+        {
+          "category": "food",
+          "month": "2026-12",
+          "currency": "PEN",
+          "limit_amount": "100.00",
+          "alert_threshold": 90,
+          "id": "50c78d23-002c-481b-9432-05aaf238b1a4",
+          "spent": "90.00",
+          "remaining": "10.00",
+          "percentage": "90.00",
+          "status": "near_limit",
+          "revision": 1,
+          "created_at": "2026-12-03T16:49:44.800692Z"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion": "spent 90, percentage 90 y near_limit",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "08 Notificacion de presupuesto delivered",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/notifications",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": [
+        {
+          "id": "budget:50c78d23-002c-481b-9432-05aaf238b1a4:revision:1:threshold:90",
+          "kind": "budget",
+          "title": "Tu presupuesto se acerca al límite",
+          "message": "Has alcanzado el 90 % del presupuesto de food en 2026-12: PEN 90.00 de 100.00.",
+          "status": "delivered",
+          "attempts": 1,
+          "created_at": "2026-12-03T16:49:46.250157Z",
+          "delivered_at": "2026-12-03T16:49:46.512755Z",
+          "read_at": null,
+          "last_error": null,
+          "metadata": {
+            "budget_id": "50c78d23-002c-481b-9432-05aaf238b1a4",
+            "category": "food",
+            "currency": "PEN",
+            "limit_amount": "100.00",
+            "month": "2026-12",
+            "spent": "90.00",
+            "threshold": 90,
+            "user_id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "assertion": "Notificacion entregada para el umbral 90",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "09 Repetir movimiento sin duplicarlo",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/transactions",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "expense-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": {
+        "account_id": "cash-account",
+        "type": "expense",
+        "amount": "90.00",
+        "currency": "PEN",
+        "category": "food",
+        "occurred_at": "2026-12-03T16:49:40.349Z",
+        "description": "Prueba de presupuesto al 90 %"
+      },
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Idempotent-Replayed": "true"
+      },
+      "response": {
+        "account_id": "cash-account",
+        "type": "expense",
+        "amount": "90.00",
+        "currency": "PEN",
+        "category": "food",
+        "occurred_at": "2026-12-03T16:49:40.349000Z",
+        "description": "Prueba de presupuesto al 90 %",
+        "id": "9791b45b-14d3-4900-9d31-9f7632325261",
+        "user_id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "created_at": "2026-12-03T16:49:45.629263Z"
+      },
+      "assertions": [
+        {
+          "assertion": "HTTP 200, mismo id e Idempotent-Replayed true",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "10 Crear dispositivo activo",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "name": "Medidor para evidencia cloud",
+        "source": "simulator",
+        "monthly_limit_kwh": "10",
+        "tariff_per_kwh": "0.75"
+      },
+      "status": 201,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "name": "Medidor para evidencia cloud",
+        "source": "simulator",
+        "monthly_limit_kwh": "10",
+        "tariff_per_kwh": "0.75",
+        "id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+        "active": true,
+        "created_at": "2026-12-03T16:49:49.365827Z",
+        "last_sync_at": null,
+        "reading_count": 0
+      },
+      "assertions": [
+        {
+          "assertion": "Dispositivo activo",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "11 Enviar 1500 Wh y recibir 1.5 kWh",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/simulate",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "reading_id": "reading-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "value": "1500",
+        "unit": "Wh",
+        "occurred_at": "2026-12-03T16:49:40.349Z"
+      },
+      "status": 201,
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Idempotent-Replayed": "false"
+      },
+      "response": {
+        "id": "aa092b3b-3e8c-4de7-8ff0-ba5e1b854b8f",
+        "reading_id": "reading-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "device_id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+        "measurement_type": "energy_consumption",
+        "value": "1.5",
+        "unit": "kWh",
+        "raw_value": "1500",
+        "raw_unit": "Wh",
+        "source": "simulator",
+        "occurred_at": "2026-12-03T16:49:40.349000Z",
+        "received_at": "2026-12-03T16:49:50.206224Z",
+        "validation_status": "valid",
+        "estimated_cost": "1.125",
+        "currency": "PEN"
+      },
+      "assertions": [
+        {
+          "assertion": "1500 Wh normalizados a 1.5 kWh",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "12 Reenviar lectura duplicada",
+      "method": "POST",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/simulate",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "reading_id": "reading-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "value": "1500",
+        "unit": "Wh",
+        "occurred_at": "2026-12-03T16:49:40.349Z"
+      },
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json",
+        "Idempotent-Replayed": "true"
+      },
+      "response": {
+        "id": "aa092b3b-3e8c-4de7-8ff0-ba5e1b854b8f",
+        "reading_id": "reading-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "device_id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+        "measurement_type": "energy_consumption",
+        "value": "1.5",
+        "unit": "kWh",
+        "raw_value": "1500",
+        "raw_unit": "Wh",
+        "source": "simulator",
+        "occurred_at": "2026-12-03T16:49:40.349000Z",
+        "received_at": "2026-12-03T16:49:50.206224Z",
+        "validation_status": "valid",
+        "estimated_cost": "1.125",
+        "currency": "PEN"
+      },
+      "assertions": [
+        {
+          "assertion": "Duplicado ignorado: HTTP 200 y mismo id",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "13 Consumo 1.5 kWh con una lectura unica",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/consumption?month=2026-12",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "device_id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+        "month": "2026-12",
+        "reading_count": 1,
+        "kwh": "1.5",
+        "estimated_cost": "1.125",
+        "currency": "PEN",
+        "monthly_limit_kwh": "10",
+        "percentage": "15.00",
+        "daily": [
+          {
+            "date": "2026-12-03",
+            "kwh": "1.5",
+            "estimated_cost": "1.125"
+          }
+        ],
+        "disclaimer": "Costo estimado según la tarifa configurada al recibir cada lectura. No crea una transacción financiera."
+      },
+      "assertions": [
+        {
+          "assertion": "El reenvio no suma consumo ni lecturas",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "14 Dispositivo activo y una lectura",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/sync-status",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "name": "Medidor para evidencia cloud",
+        "source": "simulator",
+        "monthly_limit_kwh": "10",
+        "tariff_per_kwh": "0.75",
+        "id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+        "active": true,
+        "created_at": "2026-12-03T16:49:49.365827Z",
+        "last_sync_at": "2026-12-03T16:49:50.206224Z",
+        "reading_count": 1
+      },
+      "assertions": [
+        {
+          "assertion": "active true y reading_count 1",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "15 Historial normalizado sin duplicados",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/readings?month=2026-12",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": [
+        {
+          "id": "aa092b3b-3e8c-4de7-8ff0-ba5e1b854b8f",
+          "reading_id": "reading-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+          "device_id": "6cbb0a3e-a52b-46d8-919f-d29c49f7046f",
+          "measurement_type": "energy_consumption",
+          "value": "1.5",
+          "unit": "kWh",
+          "raw_value": "1500",
+          "raw_unit": "Wh",
+          "source": "simulator",
+          "occurred_at": "2026-12-03T16:49:40.349000Z",
+          "received_at": "2026-12-03T16:49:50.206224Z",
+          "validation_status": "valid",
+          "estimated_cost": "1.125",
+          "currency": "PEN"
+        }
+      ],
+      "assertions": [
+        {
+          "assertion": "Una sola lectura con raw 1500 Wh y value 1.5 kWh",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "16 Telemetria no crea una transaccion financiera",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/summary?month=2026-12&currency=PEN",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": {
+        "user_id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8",
+        "month": "2026-12",
+        "currency": "PEN",
+        "income": "0",
+        "expenses": "90.00",
+        "balance": "-90.00",
+        "transaction_count": 1
+      },
+      "assertions": [
+        {
+          "assertion": "Solo existe el gasto financiero explicito de 90 PEN",
+          "skipped": false
+        }
+      ]
+    },
+    {
+      "name": "17 Una notificacion entregada sin duplicados",
+      "method": "GET",
+      "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/notifications",
+      "request_headers": {
+        "X-User-Id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+      },
+      "request_body": null,
+      "status": 200,
+      "response_headers": {
+        "Content-Type": "application/json"
+      },
+      "response": [
+        {
+          "id": "budget:50c78d23-002c-481b-9432-05aaf238b1a4:revision:1:threshold:90",
+          "kind": "budget",
+          "title": "Tu presupuesto se acerca al límite",
+          "message": "Has alcanzado el 90 % del presupuesto de food en 2026-12: PEN 90.00 de 100.00.",
+          "status": "delivered",
+          "attempts": 1,
+          "created_at": "2026-12-03T16:49:46.250157Z",
+          "delivered_at": "2026-12-03T16:49:46.512755Z",
+          "read_at": null,
+          "last_error": null,
+          "metadata": {
+            "budget_id": "50c78d23-002c-481b-9432-05aaf238b1a4",
+            "category": "food",
+            "currency": "PEN",
+            "limit_amount": "100.00",
+            "month": "2026-12",
+            "spent": "90.00",
+            "threshold": 90,
+            "user_id": "evidence-ab6a6a17-9d35-4e57-a158-5b4d78b5eee8"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "assertion": "Una notificacion de presupuesto delivered",
+          "skipped": false
+        }
+      ]
+    }
+  ]
+}

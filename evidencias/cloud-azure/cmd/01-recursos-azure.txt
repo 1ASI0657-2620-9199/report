@@ -1,0 +1,19 @@
+FinanZen>cd
+C:\Users\rodri\OneDrive\Desktop\6to Ciclo\Open Source\examen final\FinanZen\back
+
+FinanZen>python ..\report\scripts\verificar_cloud_azure.py --case recursos
+FinanZen | Azure for Students | 2026-12-03T11:57:24.624306-05:00
+URL: https://finanzen-2620-9199.eastus2.cloudapp.azure.com
+Resource group: rg-finanzen-cloud
+Group: rg-finanzen-cloud | eastus2 | Succeeded
+VM: finanzen-vm | Standard_B2s | Provisioning succeeded, VM running
+Tags: {"owner": "Rodrigo-Oblitas", "project": "FinanZen", "purpose": "academic-demo"}
+finanzen-nsg                                     Microsoft.Network/networkSecurityGroups
+finanzen-vnet                                    Microsoft.Network/virtualNetworks
+finanzen-ip                                      Microsoft.Network/publicIPAddresses
+finanzen-nic                                     Microsoft.Network/networkInterfaces
+finanzen-vm                                      Microsoft.Compute/virtualMachines
+finanzen-vm_OsDisk_1_036edc239fc144a4a90dbd930652e44e Microsoft.Compute/disks
+RESULTADO: OK
+
+FinanZen>

@@ -1,0 +1,30 @@
+FinanZen>cd
+C:\Users\rodri\OneDrive\Desktop\6to Ciclo\Open Source\examen final\FinanZen\back
+
+FinanZen>python ..\report\scripts\verificar_cloud_azure.py --case health
+FinanZen | Azure for Students | 2026-12-03T11:58:51.732975-05:00
+URL: https://finanzen-2620-9199.eastus2.cloudapp.azure.com
+Resource group: rg-finanzen-cloud
+financial: HTTP 200 {"status": "ok", "service": "financial", "transport": "kafka", "group_id": null, "outbox":
+{"pending": 0, "dead_letters": 0}, "published": 8, "consumed": 0, "dead_letters": 0, "last_publish_at": "2026-1
+2-03T16:56:34.181223+00:00", "last_consume_at": null, "last_error": null, "workers": {"financial-outbox": true}
+}
+  OpenAPI: FinanZen Financial Records Service | paths: 4
+budgets: HTTP 200 {"status": "ok", "service": "budgets", "transport": "kafka", "group_id": "finanzen-budgets-v1
+", "outbox": {"pending": 0, "dead_letters": 0}, "published": 4, "consumed": 8, "dead_letters": 0, "last_publish
+_at": "2026-12-03T16:56:34.375028+00:00", "last_consume_at": "2026-12-03T16:56:34.198234+00:00", "last_error":
+null, "workers": {"budgets-outbox": true, "budgets-consumer": true}}
+  OpenAPI: FinanZen Budget Service | paths: 7
+notifications: HTTP 200 {"status": "ok", "service": "notifications", "transport": "kafka", "group_id": "finanze
+n-notifications-v1", "outbox": {"pending": 0, "dead_letters": 0}, "published": 5, "consumed": 8, "dead_letters"
+: 0, "last_publish_at": "2026-12-03T16:56:35.175694+00:00", "last_consume_at": "2026-12-03T16:56:34.933110+00:0
+0", "last_error": null, "workers": {"notifications-outbox": true, "notifications-consumer": true, "notification
+s-delivery": true}}
+  OpenAPI: FinanZen Notification Service | paths: 7
+devices: HTTP 200 {"status": "ok", "service": "devices", "transport": "kafka", "group_id": null, "outbox": {"pe
+nding": 0, "dead_letters": 0}, "published": 4, "consumed": 0, "dead_letters": 0, "last_publish_at": "2026-12-03
+T16:56:34.937544+00:00", "last_consume_at": null, "last_error": null, "workers": {"devices-outbox": true}}
+  OpenAPI: FinanZen Device Integration Service | paths: 9
+RESULTADO: OK
+
+FinanZen>

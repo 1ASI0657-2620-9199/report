@@ -1,0 +1,10 @@
+{
+  "value": [
+    {
+      "code": "ProvisioningState/succeeded",
+      "displayStatus": "Provisioning succeeded",
+      "level": "Info",
+      "message": "Enable succeeded: \n[stdout]\nstatus: done\nactive\nSERVICE                STATE     STATUS\nbudget-service         running   Up 9 minutes (healthy)\ndevice-service         running   Up 9 minutes (healthy)\nfinancial-records      running   Up 9 minutes (healthy)\nhttps                  running   Up 9 minutes\nkafka                  running   Up 10 minutes (healthy)\nkafka-init             exited    Exited (0) 9 minutes ago\nkafka-permissions      exited    Exited (0) 10 minutes ago\nnotification-service   running   Up 9 minutes (healthy)\nweb                    running   Up 9 minutes (healthy)\n\n[stderr]\n"
+    }
+  ]
+}

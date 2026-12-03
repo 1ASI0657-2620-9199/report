@@ -1,0 +1,53 @@
+{
+  "group": {
+    "location": "eastus2",
+    "name": "rg-finanzen-cloud",
+    "state": "Succeeded",
+    "tags": {
+      "owner": "Rodrigo-Oblitas",
+      "project": "FinanZen",
+      "purpose": "academic-demo"
+    }
+  },
+  "vm": {
+    "name": "finanzen-vm",
+    "provisioning": "Succeeded",
+    "size": "Standard_B2s",
+    "status": [
+      "Provisioning succeeded",
+      "VM running"
+    ]
+  },
+  "resources": [
+    {
+      "location": "eastus2",
+      "name": "finanzen-nsg",
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "location": "eastus2",
+      "name": "finanzen-vnet",
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "location": "eastus2",
+      "name": "finanzen-ip",
+      "type": "Microsoft.Network/publicIPAddresses"
+    },
+    {
+      "location": "eastus2",
+      "name": "finanzen-nic",
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "location": "eastus2",
+      "name": "finanzen-vm",
+      "type": "Microsoft.Compute/virtualMachines"
+    },
+    {
+      "location": "eastus2",
+      "name": "finanzen-vm_OsDisk_1_036edc239fc144a4a90dbd930652e44e",
+      "type": "Microsoft.Compute/disks"
+    }
+  ]
+}

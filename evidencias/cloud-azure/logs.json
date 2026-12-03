@@ -1,0 +1,10 @@
+{
+  "value": [
+    {
+      "code": "ProvisioningState/succeeded",
+      "displayStatus": "Provisioning succeeded",
+      "level": "Info",
+      "message": "Enable succeeded: \n[stdout]\nbudget-service-1  | INFO:     172.18.0.7:44790 - \"GET /health HTTP/1.1\" 200 OK\nbudget-service-1  | INFO:     172.18.0.7:44802 - \"GET /openapi.json HTTP/1.1\" 200 OK\nbudget-service-1  | INFO:     127.0.0.1:60474 - \"GET /health HTTP/1.1\" 200 OK\nnotification-service-1  | INFO:     172.18.0.7:49248 - \"GET /health HTTP/1.1\" 200 OK\ndevice-service-1        | INFO:     172.18.0.7:43996 - \"GET /health HTTP/1.1\" 200 OK\ndevice-service-1        | INFO:     127.0.0.1:60466 - \"GET /health HTTP/1.1\" 200 OK\ndevice-service-1        | INFO:     172.18.0.7:44010 - \"GET /openapi.json HTTP/1.1\" 200 OK\nfinancial-records-1     | INFO:     172.18.0.7:50208 - \"GET /openapi.json HTTP/1.1\" 200 OK\nfinancial-records-1     | INFO:     127.0.0.1:60442 - \"GET /health HTTP/1.1\" 200 OK\nfinancial-records-1     | INFO:     127.0.0.1:46740 - \"GET /health HTTP/1.1\" 200 OK\nnotification-service-1  | INFO:     127.0.0.1:60456 - \"GET /health HTTP/1.1\" 200 OK\nnotification-service-1  | INFO:     172.18.0.7:49254 - \"GET /openapi.json HTTP/1.1\" 200 OK\n\n[stderr]\n"
+    }
+  ]
+}

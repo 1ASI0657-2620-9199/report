@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T12:01:13.860753-05:00",
+  "window_title": "Tu resumen financiero | FinanZen - Google Chrome",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "f78952b0021116c75a3ee678f4a7da28ea9f9a0d6e9356c9c8ccf4c711e0c153",
+  "image_edited": false,
+  "ai_image_generation": false
+}

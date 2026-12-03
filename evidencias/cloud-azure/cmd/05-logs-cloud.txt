@@ -1,0 +1,27 @@
+FinanZen>cd
+C:\Users\rodri\OneDrive\Desktop\6to Ciclo\Open Source\examen final\FinanZen\back
+
+FinanZen>python ..\report\scripts\verificar_cloud_azure.py --case logs
+FinanZen | Azure for Students | 2026-12-03T11:59:00.076957-05:00
+URL: https://finanzen-2620-9199.eastus2.cloudapp.azure.com
+Resource group: rg-finanzen-cloud
+Enable succeeded:
+[stdout]
+budget-service-1  | INFO:     172.18.0.7:44790 - "GET /health HTTP/1.1" 200 OK
+budget-service-1  | INFO:     172.18.0.7:44802 - "GET /openapi.json HTTP/1.1" 200 OK
+budget-service-1  | INFO:     127.0.0.1:60474 - "GET /health HTTP/1.1" 200 OK
+notification-service-1  | INFO:     172.18.0.7:49248 - "GET /health HTTP/1.1" 200 OK
+device-service-1        | INFO:     172.18.0.7:43996 - "GET /health HTTP/1.1" 200 OK
+device-service-1        | INFO:     127.0.0.1:60466 - "GET /health HTTP/1.1" 200 OK
+device-service-1        | INFO:     172.18.0.7:44010 - "GET /openapi.json HTTP/1.1" 200 OK
+financial-records-1     | INFO:     172.18.0.7:50208 - "GET /openapi.json HTTP/1.1" 200 OK
+financial-records-1     | INFO:     127.0.0.1:60442 - "GET /health HTTP/1.1" 200 OK
+financial-records-1     | INFO:     127.0.0.1:46740 - "GET /health HTTP/1.1" 200 OK
+notification-service-1  | INFO:     127.0.0.1:60456 - "GET /health HTTP/1.1" 200 OK
+notification-service-1  | INFO:     172.18.0.7:49254 - "GET /openapi.json HTTP/1.1" 200 OK
+
+[stderr]
+
+RESULTADO: OK
+
+FinanZen>

@@ -1,0 +1,30 @@
+FinanZen | Azure for Students | 2026-12-03T11:57:34.890392-05:00
+URL: https://finanzen-2620-9199.eastus2.cloudapp.azure.com
+Resource group: rg-finanzen-cloud
+Enable succeeded:
+[stdout]
+BACK COMMIT: 4ba9f69f1e7cfa078d74f25e5205475c233b076d
+FRONT COMMIT: d4f5e8d06667297c25dd23dc40da0dd77bab5062
+apache/kafka:4.1.2
+caddy:2.11.9-alpine
+finanzen-api:dev
+finanzen-web:dev
+python:3.11-slim
+telemetry-data
+https-data
+https-config
+budget-data
+financial-data
+kafka-data
+notification-data
+{$FINANZEN_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy web:80
+}
+FINANZEN_DOMAIN=finanzen-2620-9199.eastus2.cloudapp.azure.com
+
+[stderr]
+
+RESULTADO: OK
+
+FinanZen>

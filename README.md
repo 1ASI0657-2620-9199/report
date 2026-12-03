@@ -108,6 +108,18 @@ lo propuesto de lo implementado.
 
 ## Estado de los componentes
 
+**Despliegue Azure verificado el 3 de diciembre de 2026:**
+[abrir FinanZen](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/).
+Frontend, cuatro APIs, Kafka y HTTPS se ejecutan en `rg-finanzen-cloud`.
+[Evidencias cloud](evidencias/cloud-azure/README.md): CMD, cuatro Swagger públicos,
+Postman Desktop, presupuesto al 90 %, notificación delivered y telemetría
+1500 Wh → 1.5 kWh sin duplicados. Se aprobaron las 17 pruebas de la colección
+contra Azure y el recorrido automatizado del frontend en escritorio y móvil.
+El [apartado 5.4](capitulos/05-implementacion.md#54-cloud-architecture-deployment)
+y el [guion cloud](entrega/Guion-Demostracion-Cloud-FinanZen.txt) documentan la entrega.
+También está disponible el apartado de nube en [PDF](entrega/FinanZen-Cloud-Architecture-Deployment.pdf)
+y [Word editable](entrega/FinanZen-Cloud-Architecture-Deployment.docx).
+
 | Componente | Implementación publicada | Ejecución y documentación |
 | --- | --- | --- |
 | [Back](https://github.com/1ASI0657-2620-9199/back/blob/main/README.md) | Financial Records, Budget, Notification y Device Integration; Outbox, consumidores idempotentes, Kafka y DLQs | Cuatro APIs FastAPI, Swagger por servicio, suites automatizadas y Docker Compose |

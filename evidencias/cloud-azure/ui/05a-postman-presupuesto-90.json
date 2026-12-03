@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T11:52:45.932277-05:00",
+  "window_title": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/budgets?month=2026-12&currency=PEN - My Workspace",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "4495e99d9bfc851930597aee4968fb4632331088ab3f36a4672b349fac927f30",
+  "image_edited": false,
+  "ai_image_generation": false
+}

@@ -1,0 +1,69 @@
+FINANZEN - DEMOSTRACION EN AZURE
+3 de diciembre de 2026
+
+APLICACION PUBLICA
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/
+Puede abrirse desde la computadora del profesor. La laptop del equipo puede
+estar apagada: los contenedores se ejecutan en la VM de Azure.
+
+PREPARACION
+1. Abrir la URL y comprobar la identidad "demo-user".
+2. Seleccionar diciembre de 2026.
+3. Verificar Resumen: ingreso S/1500, gasto S/90 y balance S/1410.
+4. Abrir Presupuestos: Alimentacion, limite S/100 y uso al 90 %.
+5. Abrir Alertas: notificacion del presupuesto entregada.
+6. Abrir Dispositivos: Medidor de casa, activo, una lectura y 1.5 kWh.
+Los datos iniciales son sinteticos y se comparten entre quienes usan demo-user.
+
+EXPLICACION BREVE
+"FinanZen ayuda a registrar movimientos, controlar presupuestos y observar
+el consumo de dispositivos. Al registrar un gasto, Financial Records guarda
+el movimiento y el evento en la misma transaccion mediante Outbox. Kafka
+entrega el evento a Budget. Si se alcanza el umbral, Notification genera la
+alerta. Los servicios tienen persistencia independiente. Device Integration
+normaliza las lecturas IoT: 1500 Wh equivalen a 1.5 kWh. Esa lectura no crea
+automaticamente un gasto financiero. Los reenvios se detectan para evitar
+registros y consumos duplicados."
+
+PRUEBA EN VIVO SIN ALTERAR EL ESCENARIO INICIAL
+1. En Cuenta demo, elegir un nombre nuevo, por ejemplo exposicion-0312-01.
+2. Crear un presupuesto de Alimentacion de S/100 con umbral 90 %.
+3. Registrar un gasto de S/90 en Alimentacion.
+4. Esperar unos segundos y abrir Presupuestos y Alertas.
+5. Crear un dispositivo activo con limite mensual 10 kWh.
+6. Simular una lectura de 1500 Wh; mostrar el consumo de 1.5 kWh.
+7. Usar Repetir lectura y mostrar que permanece una sola lectura.
+8. Volver a Resumen: solo aparece el gasto que se registro expresamente.
+
+SWAGGER
+Financial Records:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/financial/docs
+Budget:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/budgets/docs
+Notification:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/notifications/docs
+Device Integration:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/devices/docs
+En Swagger, proporcionar el mismo X-User-Id de la demostracion.
+
+POSTMAN
+Importar back/postman/FinanZen-Cloud-Evidence.postman_collection.json.
+Configurar baseUrl con la URL HTTPS de la aplicacion, sin la barra final.
+Ejecutar las 17 solicitudes en Collection Runner, en orden y con delay 600 ms.
+Se crea una identidad nueva en cada recorrido.
+Resultados esperados: 17 aserciones aprobadas, presupuesto 90 %, delivered,
+dispositivo activo, 1500 Wh a 1.5 kWh y duplicado ignorado.
+
+INFRAESTRUCTURA
+Azure for Students, East US 2, grupo rg-finanzen-cloud.
+VM finanzen-vm: Ubuntu 24.04 LTS, Standard_B2s, 2 CPU y 4 GiB RAM.
+Contenedores: cuatro APIs FastAPI, Kafka, Nginx y Caddy.
+Dos inicializadores de Kafka terminan con codigo 0; no deben quedar ejecutandose.
+Los puertos publicos son HTTP 80 y HTTPS 443.
+Las capturas originales estan en report/evidencias/cloud-azure/.
+
+DISPONIBILIDAD
+Mantener la VM encendida y conservar credito en la suscripcion estudiantil.
+El limite de gasto permanece habilitado. No detener ni eliminar la VM antes
+de que termine la revision del profesor. Es una demostracion con identidad
+demo, un solo nodo y datos sinteticos.

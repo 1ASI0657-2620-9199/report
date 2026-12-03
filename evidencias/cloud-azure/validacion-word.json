@@ -1,0 +1,67 @@
+{
+  "source_document_sha256": "b1986d5d27b2c26153008bd5ca310495f907d56541aa77ab14df645b779f639b",
+  "updated_document_sha256": "f7c7d51141c17d357c28afab4f3b0bb4251b775382ce603b5b19aed6c26f066b",
+  "original_media_count": 52,
+  "updated_media_count": 66,
+  "earlier_body_elements_preserved": true,
+  "original_media_preserved_byte_for_byte": true,
+  "section": "5.4. Cloud Architecture Deployment",
+  "pictures_inserted": [
+    {
+      "path": "evidencias/cloud-azure/cmd/01-recursos-azure.png",
+      "sha256": "c5701be0527265fd42e0da0bfe0b04c8c3692a14acf2500bfb4e6f30c66eb564"
+    },
+    {
+      "path": "evidencias/cloud-azure/cmd/02-configuracion-cloud.png",
+      "sha256": "65336b398210e1e42417ea666e1241f891adc6865288e7e2ac01d691d58ffd99"
+    },
+    {
+      "path": "evidencias/cloud-azure/cmd/03-contenedores-cloud.png",
+      "sha256": "1e5b13cd862578d63e5c590338d424885b39773e4d8c2219450c8226cebfa4ba"
+    },
+    {
+      "path": "evidencias/cloud-azure/cmd/04-health-openapi-cloud.png",
+      "sha256": "82b08314d1eeb9b6bf1b42d92f601b84a8dfdcdc9290d2274e5bd1268f765480"
+    },
+    {
+      "path": "evidencias/cloud-azure/cmd/05-logs-cloud.png",
+      "sha256": "6f592eff91df620a859258e9dd9a984c534e9a5a54804def5dd939051da7ca4e"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/04a-swagger-financial.png",
+      "sha256": "211d98280666d894dad99ae17effbc5cfcf26700bb2637955ab608117f411655"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/04d-swagger-devices.png",
+      "sha256": "bb7d2b33d0263aef6a52c59bda2291e66ac97c536fd1c9881e04b3bb616c2f11"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/05a-postman-presupuesto-90.png",
+      "sha256": "4495e99d9bfc851930597aee4968fb4632331088ab3f36a4672b349fac927f30"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/05b-postman-notificacion-delivered.png",
+      "sha256": "f68794203d3c78bd6f96965cd38d2916de10785001b7fe4473594a70058301dd"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/06a-postman-dispositivo-activo.png",
+      "sha256": "36ddf4472806dbe20f365afbc95f874cac04d861136d213953af9339a9b038ad"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/06b-postman-1500Wh-1_5kWh.png",
+      "sha256": "c6072421e38a98f1eb054da23a1ed1bae54eb90325a531412f9e523346ed641e"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/06c-postman-duplicado-ignorado.png",
+      "sha256": "2683cd39e8fca2a82c3a818409fc0462f72b12de6d90017735331f47d8842243"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/08-front-dashboard.png",
+      "sha256": "f78952b0021116c75a3ee678f4a7da28ea9f9a0d6e9356c9c8ccf4c711e0c153"
+    },
+    {
+      "path": "evidencias/cloud-azure/ui/08-front-notifications.png",
+      "sha256": "3835fadeb715ba34da97ca9ba031ec9db0b2a8b04aa48b5221c72375c2701621"
+    }
+  ]
+}

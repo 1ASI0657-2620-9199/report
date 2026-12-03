@@ -1,0 +1,97 @@
+{
+  "financial": {
+    "health": {
+      "status": "ok",
+      "service": "financial",
+      "transport": "kafka",
+      "group_id": null,
+      "outbox": {
+        "pending": 0,
+        "dead_letters": 0
+      },
+      "published": 8,
+      "consumed": 0,
+      "dead_letters": 0,
+      "last_publish_at": "2026-12-03T16:56:34.181223+00:00",
+      "last_consume_at": null,
+      "last_error": null,
+      "workers": {
+        "financial-outbox": true
+      }
+    },
+    "openapi_title": "FinanZen Financial Records Service",
+    "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/financial/health"
+  },
+  "budgets": {
+    "health": {
+      "status": "ok",
+      "service": "budgets",
+      "transport": "kafka",
+      "group_id": "finanzen-budgets-v1",
+      "outbox": {
+        "pending": 0,
+        "dead_letters": 0
+      },
+      "published": 4,
+      "consumed": 8,
+      "dead_letters": 0,
+      "last_publish_at": "2026-12-03T16:56:34.375028+00:00",
+      "last_consume_at": "2026-12-03T16:56:34.198234+00:00",
+      "last_error": null,
+      "workers": {
+        "budgets-outbox": true,
+        "budgets-consumer": true
+      }
+    },
+    "openapi_title": "FinanZen Budget Service",
+    "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/budgets/health"
+  },
+  "notifications": {
+    "health": {
+      "status": "ok",
+      "service": "notifications",
+      "transport": "kafka",
+      "group_id": "finanzen-notifications-v1",
+      "outbox": {
+        "pending": 0,
+        "dead_letters": 0
+      },
+      "published": 5,
+      "consumed": 8,
+      "dead_letters": 0,
+      "last_publish_at": "2026-12-03T16:56:35.175694+00:00",
+      "last_consume_at": "2026-12-03T16:56:34.933110+00:00",
+      "last_error": null,
+      "workers": {
+        "notifications-outbox": true,
+        "notifications-consumer": true,
+        "notifications-delivery": true
+      }
+    },
+    "openapi_title": "FinanZen Notification Service",
+    "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/notifications/health"
+  },
+  "devices": {
+    "health": {
+      "status": "ok",
+      "service": "devices",
+      "transport": "kafka",
+      "group_id": null,
+      "outbox": {
+        "pending": 0,
+        "dead_letters": 0
+      },
+      "published": 4,
+      "consumed": 0,
+      "dead_letters": 0,
+      "last_publish_at": "2026-12-03T16:56:34.937544+00:00",
+      "last_consume_at": null,
+      "last_error": null,
+      "workers": {
+        "devices-outbox": true
+      }
+    },
+    "openapi_title": "FinanZen Device Integration Service",
+    "url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/devices/health"
+  }
+}

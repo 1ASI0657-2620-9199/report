@@ -1,0 +1,19 @@
+{
+  "captured_at": "2026-12-03T11:57:23.276510-05:00",
+  "window_title": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/devices/6cbb0a3e-a52b-46d8-919f-d29c49f7046f/simulate - My Workspace",
+  "window_class": "Chrome_WidgetWin_1",
+  "method": "PIL.ImageGrab of the actual visible native application window",
+  "rectangle": [
+    25,
+    20,
+    1625,
+    1020
+  ],
+  "image_size": [
+    1600,
+    1000
+  ],
+  "sha256": "2683cd39e8fca2a82c3a818409fc0462f72b12de6d90017735331f47d8842243",
+  "image_edited": false,
+  "ai_image_generation": false
+}

@@ -1,0 +1,27 @@
+FinanZen>cd
+C:\Users\rodri\OneDrive\Desktop\6to Ciclo\Open Source\examen final\FinanZen\back
+
+FinanZen>python ..\report\scripts\verificar_cloud_azure.py --case contenedores
+FinanZen | Azure for Students | 2026-12-03T11:58:12.112519-05:00
+URL: https://finanzen-2620-9199.eastus2.cloudapp.azure.com
+Resource group: rg-finanzen-cloud
+Enable succeeded:
+[stdout]
+status: done
+active
+SERVICE                STATE     STATUS
+budget-service         running   Up 9 minutes (healthy)
+device-service         running   Up 9 minutes (healthy)
+financial-records      running   Up 9 minutes (healthy)
+https                  running   Up 9 minutes
+kafka                  running   Up 10 minutes (healthy)
+kafka-init             exited    Exited (0) 9 minutes ago
+kafka-permissions      exited    Exited (0) 10 minutes ago
+notification-service   running   Up 9 minutes (healthy)
+web                    running   Up 9 minutes (healthy)
+
+[stderr]
+
+RESULTADO: OK
+
+FinanZen>
