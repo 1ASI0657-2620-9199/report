@@ -1,0 +1,90 @@
+<testsuite name="financial_records.Financial records acceptance for the Sprint 1 increment" tests="6" errors="0" failures="0" skipped="0" time="0.186409" timestamp="2026-12-03T18:18:56.357910" hostname="RodrigoUPC"><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Register an income without losing its amount" status="passed" time="0.026013"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @US01 @create
+  Scenario: Register an income without losing its amount
+    Given a separate demonstration user ... passed in 0.002s
+    When I register an income of "1000.00" with key "income-0001" ... passed in 0.021s
+    Then the API responds with status 201 ... passed in 0.002s
+    And the movement amount is "1000.00" ... passed in 0.001s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Retry a registration without creating a duplicate" status="passed" time="0.036049"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @US01 @idempotency
+  Scenario: Retry a registration without creating a duplicate
+    Given a separate demonstration user ... passed in 0.001s
+    Given an income of "1000.00" registered with key "income-0001" ... passed in 0.018s
+    When I repeat the same registration ... passed in 0.008s
+    Then the API responds with status 200 ... passed in 0.001s
+    And the movement keeps its original identifier ... passed in 0.007s
+    And the replay header is "true" ... passed in 0.001s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Reject a reused key with different financial content" status="passed" time="0.025627"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @US01 @conflict
+  Scenario: Reject a reused key with different financial content
+    Given a separate demonstration user ... passed in 0.001s
+    Given an income of "1000.00" registered with key "income-0001" ... passed in 0.017s
+    When I register an income of "2000.00" with key "income-0001" ... passed in 0.008s
+    Then the API responds with status 409 ... passed in 0.001s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Calculate a monthly summary and isolate the demonstration users" status="passed" time="0.039708"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @PF02 @summary
+  Scenario: Calculate a monthly summary and isolate the demonstration users
+    Given a separate demonstration user ... passed in 0.001s
+    Given an income of "1000.00" registered with key "income-0001" ... passed in 0.014s
+    And an expense of "125.50" registered with key "expense-0001" ... passed in 0.011s
+    When I request the monthly summary for "2026-10" ... passed in 0.007s
+    Then the API responds with status 200 ... passed in 0.001s
+    And income, expenses and balance are "1000.00", "125.50" and "874.50" ... passed in 0.001s
+    And another demonstration user has no movements ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Reject an invalid calendar month" status="passed" time="0.00754"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @validation
+  Scenario: Reject an invalid calendar month
+    Given a separate demonstration user ... passed in 0.001s
+    When I request the monthly summary for "2026-13" ... passed in 0.006s
+    Then the API responds with status 422 ... passed in 0.001s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="financial_records.Financial records acceptance for the Sprint 1 increment" name="Preserve the identifier after recreating the local application" status="passed" time="0.051472"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @local @US01 @persistence
+  Scenario: Preserve the identifier after recreating the local application
+    Given a separate demonstration user ... passed in 0.001s
+    Given an income of "1000.00" registered with key "income-0001" ... passed in 0.014s
+    When I recreate the local application and repeat the registration ... passed in 0.031s
+    Then the API responds with status 200 ... passed in 0.001s
+    And the movement keeps its original identifier ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

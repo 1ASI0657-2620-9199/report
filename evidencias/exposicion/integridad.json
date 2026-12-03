@@ -1,0 +1,43 @@
+{
+  "case": "integridad",
+  "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+  "user_id": "expo-integridad-aec2a75de3",
+  "started_at": "2026-12-03T23:07:18.801369+00:00",
+  "checks": [
+    {
+      "message": "Cuatro APIs disponibles con transporte Kafka",
+      "details": null,
+      "passed": true
+    },
+    {
+      "message": "QA-04: 100 lecturas originales + 100 reenvios = 100 registros unicos",
+      "details": {
+        "device_id": "ad7df99a-dc9b-45c7-88c1-4235bbc97f89",
+        "month": "2026-12",
+        "reading_count": 100,
+        "kwh": "150.0",
+        "estimated_cost": "112.500",
+        "currency": "PEN",
+        "monthly_limit_kwh": "1000",
+        "percentage": "15.00",
+        "daily": [
+          {
+            "date": "2026-12-03",
+            "kwh": "150.0",
+            "estimated_cost": "112.500"
+          }
+        ],
+        "disclaimer": "Costo estimado según la tarifa configurada al recibir cada lectura. No crea una transacción financiera."
+      },
+      "passed": true
+    },
+    {
+      "message": "La telemetria no genero movimientos financieros",
+      "details": null,
+      "passed": true
+    }
+  ],
+  "device_id": "ad7df99a-dc9b-45c7-88c1-4235bbc97f89",
+  "result": "passed",
+  "completed_at": "2026-12-03T23:09:00.438595+00:00"
+}

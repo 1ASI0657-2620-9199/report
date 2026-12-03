@@ -1,0 +1,51 @@
+{
+  "user_id": "expo-respaldo-713bcc3f",
+  "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+  "month": "2026-12",
+  "device_id": "75243317-7acb-4287-9205-a412a0fddb7a",
+  "summary": {
+    "user_id": "expo-respaldo-713bcc3f",
+    "month": "2026-12",
+    "currency": "PEN",
+    "income": "1000",
+    "expenses": "90",
+    "balance": "910",
+    "transaction_count": 2
+  },
+  "budget": {
+    "category": "food",
+    "month": "2026-12",
+    "currency": "PEN",
+    "limit_amount": "100",
+    "alert_threshold": 90,
+    "id": "d5421e4e-7daa-455e-b2ca-6e9b4e6abbd7",
+    "spent": "90",
+    "remaining": "10",
+    "percentage": "90.00",
+    "status": "near_limit",
+    "revision": 1,
+    "created_at": "2026-12-03T23:14:16.355846Z"
+  },
+  "notification": {
+    "id": "budget:d5421e4e-7daa-455e-b2ca-6e9b4e6abbd7:revision:1:threshold:90",
+    "kind": "budget",
+    "title": "Tu presupuesto se acerca al límite",
+    "message": "Has alcanzado el 90 % del presupuesto de food en 2026-12: PEN 90 de 100.",
+    "status": "delivered",
+    "attempts": 1,
+    "created_at": "2026-12-03T23:14:17.460156Z",
+    "delivered_at": "2026-12-03T23:14:17.620880Z",
+    "read_at": null,
+    "last_error": null,
+    "metadata": {
+      "budget_id": "d5421e4e-7daa-455e-b2ca-6e9b4e6abbd7",
+      "category": "food",
+      "currency": "PEN",
+      "limit_amount": "100",
+      "month": "2026-12",
+      "spent": "90",
+      "threshold": 90,
+      "user_id": "expo-respaldo-713bcc3f"
+    }
+  }
+}

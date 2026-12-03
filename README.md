@@ -108,6 +108,13 @@ lo propuesto de lo implementado.
 
 ## Estado de los componentes
 
+Para la exposición: [guion de pruebas y demostraciones](entrega/Guion-Exposicion-FinanZen-Sin-C4.pdf),
+[Word editable](entrega/Guion-Exposicion-FinanZen-Sin-C4.docx),
+[tarjeta de apoyo](entrega/Tarjeta-Exposicion-FinanZen.txt) y
+[resultados del ensayo de los tres drivers](evidencias/exposicion/README.md).
+Desde `back`, `scripts/EXPO-Iniciar.cmd` abre app, Swagger, GitHub, Trello,
+Azure, VS Code, Postman, Docker y el menú CMD de pruebas.
+
 **Despliegue Azure verificado el 3 de diciembre de 2026:**
 [abrir FinanZen](https://finanzen-2620-9199.eastus2.cloudapp.azure.com/).
 Frontend, cuatro APIs, Kafka y HTTPS se ejecutan en `rg-finanzen-cloud`.

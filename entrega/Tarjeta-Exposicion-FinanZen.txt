@@ -1,0 +1,34 @@
+FINANZEN - TARJETA PARA TENER ABIERTA DURANTE LA EXPOSICION
+
+ABRIR TODO: desde back, scripts\EXPO-Iniciar.cmd
+PRUEBAS: ventana CMD "FinanZen - Pruebas en vivo".
+APP: https://finanzen-2620-9199.eastus2.cloudapp.azure.com/
+RESPALDO: Cuenta demo -> expo-respaldo-713bcc3f, diciembre 2026.
+
+ORDEN
+1. App: "Ingresos, gastos, presupuestos, alertas y consumo IoT".
+2. Drivers: QA-03 disponibilidad; QA-04 integridad; QA-05 modificabilidad.
+3. VS Code: requirements, Dockerfile, Compose; Docker Desktop -> Containers.
+4. App en vivo: NUEVA cuenta demo, ingreso1000 -> presupuesto100/90% -> gasto90.
+   Resultado: balance910, presupuesto90%, alerta. Dispositivo1500Wh ->1.5kWh.
+   Reenviar ultima lectura: sigue una sola lectura; balance sigue910.
+5. Swagger: GET /health, Execute, 200 / kafka / workers activos.
+6. Postman: presupuesto y notificacion. Cabecera X-User-Id igual a la app.
+7. Codigo: create_transaction + enqueue; consumer Kafka; DeviceAdapter.
+8. CMD: opcion2 Pytest; opcion9 Gherkin; opcion1 Newman cloud.
+9. Tres drivers:
+   - Opcion3: 100 lecturas +100 reenvios =100registros/150kWh, Azure, ~2min.
+   - Opcion4: falla proveedor ->5intentos ->DLQ ->recuperar ->delivered, local.
+   - Opcion5: simulator y meter_v1 ->mismo contrato1.5kWh, Azure, ~15s.
+10. GitHub: commits, rama feature/sprint-2-3-apis-ui, PR y Actions.
+    Trello abierto = Sprint1. Para Sprint2/3 mostrar sus commits y artefactos.
+11. Azure: rg-finanzen-cloud ->6recursos; VM En ejecucion; deployment exitoso.
+
+EXTRA: Opcion6 ->Kafka detenido, gasto201/Outbox pending, recuperarKafka ->alerta.
+DATOS: nuevas identidades en cada ensayo; los datos de respaldo quedan separados.
+FALLAS CONTROLADAS: solo proyecto Docker finanzen-expo, puerto18080.
+RESPUESTAS: delivered es in-app; identidad demo no es JWT; telemetria no crea gasto.
+PRUEBAS ENSAYADAS: 41passed/3skipped(PostgreSQL); 6Gherkin/29pasos; 17Newman.
+Cada driver genera un JSON en back/reports/exposicion.
+
+GUION COMPLETO: Guion-Exposicion-FinanZen-Sin-C4.pdf / .docx / .txt.

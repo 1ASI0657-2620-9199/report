@@ -1,0 +1,110 @@
+{
+  "case": "disponibilidad",
+  "base_url": "http://127.0.0.1:18080",
+  "user_id": "expo-disponibilidad-0fa7115011",
+  "started_at": "2026-12-03T23:10:44.395021+00:00",
+  "checks": [
+    {
+      "message": "Cuatro APIs disponibles con transporte Kafka",
+      "details": null,
+      "passed": true
+    },
+    {
+      "message": "Movimiento confirmado HTTP 201 mientras falla el proveedor",
+      "details": {
+        "transaction_id": "6dfb3c2e-702b-4b5c-aa23-835f208fba62"
+      },
+      "passed": true
+    },
+    {
+      "message": "Presupuesto 90; notificacion failed tras cinco intentos",
+      "details": {
+        "id": "budget:b7365b63-e529-485e-8f50-4e85443f15f0:revision:1:threshold:90",
+        "kind": "budget",
+        "title": "Tu presupuesto se acerca al límite",
+        "message": "Has alcanzado el 90 % del presupuesto de food en 2026-12: PEN 90.00 de 100.",
+        "status": "failed",
+        "attempts": 5,
+        "created_at": "2026-12-03T23:10:52.376608Z",
+        "delivered_at": null,
+        "read_at": null,
+        "last_error": "ConnectionError",
+        "metadata": {
+          "budget_id": "b7365b63-e529-485e-8f50-4e85443f15f0",
+          "category": "food",
+          "currency": "PEN",
+          "limit_amount": "100",
+          "month": "2026-12",
+          "spent": "90.00",
+          "threshold": 90,
+          "user_id": "expo-disponibilidad-0fa7115011"
+        }
+      },
+      "passed": true
+    },
+    {
+      "message": "NotificationFailed persistido en Outbox para la DLQ Kafka",
+      "details": {
+        "failure_events": 3
+      },
+      "passed": true
+    },
+    {
+      "message": "Evento NotificationFailed observado en la DLQ real de Kafka",
+      "details": {
+        "topic": "finanzen.notification-delivery.dlq",
+        "partition": 0,
+        "offset": 0,
+        "event": {
+          "event_id": "367205d3-d8bb-4c6a-849d-7d772fa01931",
+          "event_type": "NotificationFailed",
+          "schema_version": 1,
+          "occurred_at": "2026-12-03T23:11:22.821942Z",
+          "payload": {
+            "notification_id": "budget:b7365b63-e529-485e-8f50-4e85443f15f0:revision:1:threshold:90",
+            "user_id": "expo-disponibilidad-0fa7115011",
+            "attempts": 5,
+            "error_type": "ConnectionError",
+            "original_notification": {
+              "id": "budget:b7365b63-e529-485e-8f50-4e85443f15f0:revision:1:threshold:90",
+              "user_id": "expo-disponibilidad-0fa7115011",
+              "kind": "budget",
+              "title": "Tu presupuesto se acerca al límite",
+              "message": "Has alcanzado el 90 % del presupuesto de food en 2026-12: PEN 90.00 de 100.",
+              "metadata": {
+                "budget_id": "b7365b63-e529-485e-8f50-4e85443f15f0",
+                "category": "food",
+                "currency": "PEN",
+                "limit_amount": "100",
+                "month": "2026-12",
+                "spent": "90.00",
+                "threshold": 90,
+                "user_id": "expo-disponibilidad-0fa7115011"
+              },
+              "status": "failed",
+              "attempts": 5,
+              "next_attempt_at": "2026-12-03T23:11:22.793772+00:00",
+              "created_at": "2026-12-03T23:10:52.376608+00:00",
+              "delivered_at": null,
+              "read_at": null,
+              "last_error": "ConnectionError"
+            }
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "message": "QA-03: misma alerta delivered tras recuperacion y retry explicito; movimiento conservado",
+      "details": {
+        "notification_id": "budget:b7365b63-e529-485e-8f50-4e85443f15f0:revision:1:threshold:90",
+        "recovery_seconds": 7.28,
+        "transactions": 1
+      },
+      "passed": true
+    }
+  ],
+  "recovery_seconds": 7.28,
+  "result": "passed",
+  "completed_at": "2026-12-03T23:11:31.587621+00:00"
+}

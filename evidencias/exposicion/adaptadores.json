@@ -1,0 +1,94 @@
+{
+  "case": "adaptadores",
+  "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+  "user_id": "expo-adaptadores-e8171cbeee",
+  "started_at": "2026-12-03T23:07:18.801369+00:00",
+  "checks": [
+    {
+      "message": "Cuatro APIs disponibles con transporte Kafka",
+      "details": null,
+      "passed": true
+    },
+    {
+      "message": "simulator -> contrato canonico 1.5 kWh",
+      "details": {
+        "id": "cd3fbc40-1ede-4e98-b040-83915622342f",
+        "reading_id": "e8171cbeee",
+        "device_id": "1c65c0b7-7252-459a-8237-91b3e58e79c7",
+        "measurement_type": "energy_consumption",
+        "value": "1.5",
+        "unit": "kWh",
+        "raw_value": "1500",
+        "raw_unit": "Wh",
+        "source": "simulator",
+        "occurred_at": "2026-12-03T23:07:18.801369Z",
+        "received_at": "2026-12-03T23:07:32.732463Z",
+        "validation_status": "valid",
+        "estimated_cost": "1.125",
+        "currency": "PEN"
+      },
+      "passed": true
+    },
+    {
+      "message": "meter_v1 -> contrato canonico 1.5 kWh",
+      "details": {
+        "id": "e7814bf2-3cf2-46d6-97cb-22b95266a54d",
+        "reading_id": "e8171cbeee",
+        "device_id": "e4a811ba-05a2-4c96-864e-2ba9db7de4e9",
+        "measurement_type": "energy_consumption",
+        "value": "1.5",
+        "unit": "kWh",
+        "raw_value": "1500",
+        "raw_unit": "Wh",
+        "source": "meter_v1",
+        "occurred_at": "2026-12-03T23:07:18.801369Z",
+        "received_at": "2026-12-03T23:07:33.039775Z",
+        "validation_status": "valid",
+        "estimated_cost": "1.125",
+        "currency": "PEN"
+      },
+      "passed": true
+    },
+    {
+      "message": "QA-05: dos formatos externos, misma representacion interna; sin cambiar Financial/Budget",
+      "details": null,
+      "passed": true
+    }
+  ],
+  "normalized_readings": [
+    {
+      "id": "cd3fbc40-1ede-4e98-b040-83915622342f",
+      "reading_id": "e8171cbeee",
+      "device_id": "1c65c0b7-7252-459a-8237-91b3e58e79c7",
+      "measurement_type": "energy_consumption",
+      "value": "1.5",
+      "unit": "kWh",
+      "raw_value": "1500",
+      "raw_unit": "Wh",
+      "source": "simulator",
+      "occurred_at": "2026-12-03T23:07:18.801369Z",
+      "received_at": "2026-12-03T23:07:32.732463Z",
+      "validation_status": "valid",
+      "estimated_cost": "1.125",
+      "currency": "PEN"
+    },
+    {
+      "id": "e7814bf2-3cf2-46d6-97cb-22b95266a54d",
+      "reading_id": "e8171cbeee",
+      "device_id": "e4a811ba-05a2-4c96-864e-2ba9db7de4e9",
+      "measurement_type": "energy_consumption",
+      "value": "1.5",
+      "unit": "kWh",
+      "raw_value": "1500",
+      "raw_unit": "Wh",
+      "source": "meter_v1",
+      "occurred_at": "2026-12-03T23:07:18.801369Z",
+      "received_at": "2026-12-03T23:07:33.039775Z",
+      "validation_status": "valid",
+      "estimated_cost": "1.125",
+      "currency": "PEN"
+    }
+  ],
+  "result": "passed",
+  "completed_at": "2026-12-03T23:07:32.736934+00:00"
+}

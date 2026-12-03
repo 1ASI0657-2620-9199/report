@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-12-03T18:19:04.059667-05:00",
+  "drivers": {
+    "integridad": {
+      "user_id": "expo-integridad-aec2a75de3",
+      "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+      "checks": 3,
+      "seconds": 101.64,
+      "result": "passed"
+    },
+    "adaptadores": {
+      "user_id": "expo-adaptadores-e8171cbeee",
+      "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+      "checks": 4,
+      "seconds": 13.94,
+      "result": "passed"
+    },
+    "disponibilidad": {
+      "user_id": "expo-disponibilidad-0fa7115011",
+      "base_url": "http://127.0.0.1:18080",
+      "checks": 6,
+      "seconds": 47.19,
+      "result": "passed"
+    },
+    "outbox": {
+      "user_id": "expo-outbox-f9a73242d1",
+      "base_url": "http://127.0.0.1:18080",
+      "checks": 3,
+      "seconds": 19.7,
+      "result": "passed"
+    }
+  },
+  "pytest": {
+    "tests": 44,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "newman": {
+    "base_url": "https://finanzen-2620-9199.eastus2.cloudapp.azure.com",
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 18,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 17,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "failures": []
+  },
+  "gherkin": {
+    "features": 1,
+    "scenarios": 6,
+    "steps": 29,
+    "failed": 0
+  }
+}

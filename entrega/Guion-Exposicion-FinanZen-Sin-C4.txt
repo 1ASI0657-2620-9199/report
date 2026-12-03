@@ -1,0 +1,335 @@
+FINANZEN · GUION DE EXPOSICIÓN Y PRUEBAS EN VIVO
+Preparado el 3 de diciembre de 2026. Duración sugerida: 18–22 minutos.
+Incluye presentación, drivers, tácticas, artefactos, tecnología, código, testing,
+sprints y despliegue. Las vistas C4 y los diagramas quedan fuera del recorrido.
+
+BLOQUE 01 · Preparación y orden de ventanas
+Antes de la exposición, ejecutar desde la carpeta back:
+    scripts\EXPO-Iniciar.cmd
+Ese archivo levanta finanzen-expo en http://127.0.0.1:18080 y abre los recursos
+de exposición. La app pública continúa en Azure con sus propios contenedores.
+Para abrir solo las ventanas, desde report:
+    python scripts\abrir_exposicion.py
+
+Ventanas preparadas:
+1. Chrome: app pública, cuatro Swagger, back, Actions, commits, front, evidencias
+   y tablero Trello del Sprint 1.
+2. Azure: grupo rg-finanzen-cloud, con tu cuenta UPC autorizada como Reader.
+3. VS Code: Compose, dependencias, Outbox, consumidor Kafka, adaptadores,
+   notificaciones, pruebas y este guion.
+4. Postman Desktop: solicitudes HTTP. Colección en back/postman.
+5. Docker Desktop: elegir Containers y expandir finanzen-expo.
+6. CMD: menú FinanZen - Pruebas en vivo, opciones 1–9.
+7. Explorador: report/evidencias/cloud-azure con capturas originales.
+
+URL pública:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/
+Cuenta con el recorrido ya terminado: expo-respaldo-713bcc3f.
+Para verla, pulsar Cuenta demo, escribir ese identificador y cambiar la cuenta.
+Sus datos son S/1000 de ingreso, S/90 de gasto, balance S/910, presupuesto 90 %,
+una alerta delivered y un dispositivo con 1.5 kWh. Periodo: diciembre de 2026.
+Durante la demostración crear otra identidad, por ejemplo expo-rodri-01.
+
+BLOQUE 02 · Presentar el proyecto y su función principal · 45 segundos
+QUÉ DECIR:
+"FinanZen permite registrar ingresos y gastos, controlar presupuestos y consultar
+alertas. También integra lecturas de dispositivos para observar consumo de energía.
+La telemetría conserva su origen y su unidad; su costo es una estimación y no se
+convierte automáticamente en un gasto financiero."
+
+QUÉ MOSTRAR:
+Abrir la app en Azure, recorrer los nombres de las cinco pantallas: Resumen,
+Presupuestos, Alertas, Dispositivos y Reportes. Mostrar el dominio público.
+
+CIERRE DEL BLOQUE:
+"Ahora voy a registrar un movimiento y seguir su efecto hasta la alerta."
+
+BLOQUE 03 · Drivers, tácticas y artefactos · 1 minuto
+Los identificadores corresponden al apartado 4.2 del reporte.
+
+PF-01: registrar movimientos financieros. PF-02: presupuestos y alertas.
+PF-03: integración de dispositivos y consumo.
+
+QA-03 Disponibilidad: el fallo del proveedor de alertas no debe perder el gasto.
+Tácticas: comunicación asíncrona, Outbox, reintentos y Dead-Letter Queue.
+Artefactos: app/repository.py, app/eventing.py, app/kafka_transport.py,
+services/notifications/repository.py y prueba de disponibilidad del menú.
+
+QA-04 Integridad: reenviar una lectura no debe volver a sumar su consumo.
+Tácticas: clave idempotente, identificación de lectura y restricción única.
+Artefactos: services/devices/repository.py, prueba de 100 lecturas y test de
+normalización/deduplicación de tests/test_sprint_2_3.py.
+
+QA-05 Modificabilidad: admitir formatos distintos conservando el contrato interno.
+Tácticas: interfaz DeviceAdapter, adaptadores y contrato CanonicalReading.
+Artefactos: services/devices/adapters.py, services/devices/models.py y pruebas
+de contrato. La demostración usa simulator y meter_v1 ya implementados.
+
+QUÉ DECIR:
+"Voy a demostrar estos tres atributos con resultados observables. La selección
+responde a los problemas de fallas de entrega, reenvíos IoT y formatos externos."
+
+BLOQUE 04 · Tecnología y configuración de desarrollo · 1 minuto
+Abrir requirements-kafka.txt, requirements.txt, Dockerfile y compose.yaml.
+
+QUÉ DECIR Y SEÑALAR:
+- Python 3.11 y FastAPI 0.122: cuatro aplicaciones HTTP independientes.
+- Pydantic: validación de cuerpos, importes y contratos de eventos.
+- Uvicorn: proceso ASGI de cada aplicación.
+- SQLite: cuatro bases separadas y cuatro volúmenes para datos de servicios.
+- Kafka 4.1.2: transporte asíncrono de movimientos, umbrales y telemetría.
+- HTML, CSS y JavaScript: frontend sin un framework de SPA.
+- Nginx 1.28: archivos estáticos y rutas hacia las APIs.
+- Caddy 2.11.9: HTTPS del despliegue Azure.
+- Docker Compose: servicios, dependencias de arranque, health checks y volúmenes.
+- Pytest, Behave y Postman/Newman: comprobaciones automatizadas.
+- GitHub: repositorios, historial, ramas y Actions.
+
+MOSTRAR EN DOCKER:
+En CMD, opción 7. Los cuatro servicios, Kafka y web están running/healthy.
+Los inicializadores kafka-init y kafka-permissions terminan con Exited (0).
+El entorno local de ensayo tiene seis servicios permanentes; Azure añade Caddy.
+Una misma imagen de API se ejecuta con cuatro comandos/procesos diferentes.
+
+RESPUESTA SOBRE LA BASE DE DATOS:
+"En este despliegue las bases son SQLite por servicio. PostgreSQL/Neon pertenece
+a una entrega histórica y a pruebas de compatibilidad; no es la persistencia
+activa de estas cuatro APIs en Azure."
+
+BLOQUE 05 · Demostración funcional en la app · 3–4 minutos
+1. En Cuenta demo, elegir una identidad nueva, como expo-rodri-01. Si ya existe,
+   usar expo-rodri-02. Comprobar que el mes seleccionado sea diciembre de 2026.
+2. Registrar ingreso de S/1000, categoría Sueldo. Resumen: ingreso 1000 y balance 1000.
+3. En Presupuestos, crear Alimentación, límite S/100 y aviso al 90 %.
+4. Registrar gasto S/90, categoría Alimentación, descripción Compra exposición.
+5. Abrir Presupuestos. Esperar la actualización: usado 90 %, restante S/10.
+6. Abrir Alertas. Mostrar la notificación del umbral. Abrir Todas si estaba filtrado.
+7. Marcar la alerta como leída. Mostrar que se conserva y cambia el contador.
+8. Agregar dispositivo: Medidor exposición, Medidor simulado, límite 10 kWh,
+   tarifa S/0.75 por kWh.
+9. Simular lectura: valor 1500, unidad Wh. Resultado: 1.5 kWh, una lectura,
+   costo estimado S/1.125 —la interfaz puede redondearlo a S/1.13—.
+10. Pulsar Reenviar última lectura. Se conserva 1.5 kWh y una lectura.
+11. Volver a Resumen. Ingreso 1000, gasto 90, balance 910. La lectura no añadió gasto.
+12. Abrir Reportes y elegir la semana de esos movimientos: 1000, 90 y 910.
+
+QUÉ DECIR DURANTE LA ESPERA DE LA ALERTA:
+"El gasto ya fue confirmado. Budget y Notification se actualizan consumiendo
+eventos de Kafka, por eso puede haber una breve espera entre las pantallas."
+
+OPCIONAL:
+Enviar otro intervalo de 10000 Wh. El total será 11.5 kWh y aparecerá una alerta
+de consumo al superar 10 kWh. El balance financiero debe seguir en S/910.
+
+BLOQUE 06 · Swagger y Postman · 1–2 minutos
+Swagger públicos, ya abiertos en pestañas separadas:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/financial/docs
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/budgets/docs
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/notifications/docs
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/services/devices/docs
+
+En Financial, expandir GET /health, Try it out y Execute. Resultado HTTP 200,
+status ok, transport kafka y workers activos. Repetir en otra API para mostrar
+que existen especificaciones y procesos separados.
+
+En Postman Desktop usar GET sobre la siguiente URL y la cabecera indicada:
+https://finanzen-2620-9199.eastus2.cloudapp.azure.com/api/v1/budgets?month=2026-12
+    X-User-Id: expo-respaldo-713bcc3f
+Mostrar spent 90, percentage 90 y near_limit.
+Cambiar la URL a /api/v1/notifications. Mostrar status delivered.
+Para consultar lo creado manualmente, cambiar X-User-Id a expo-rodri-01.
+Tras editar la URL, pulsar Tab y después Send para aplicar la edición.
+
+La colección reproducible es:
+back/postman/FinanZen-Cloud-Evidence.postman_collection.json
+En Postman con sesión iniciada, configurar baseUrl con el dominio HTTPS y usar
+Collection Runner en orden, con 600 ms entre solicitudes. En Lightweight API
+Client pueden enviarse solicitudes individuales; la opción 1 de CMD ejecuta
+la colección completa con Newman sin exigir una cuenta de Postman.
+
+BLOQUE 07 · Mostrar código y patrones · 2 minutos
+Abrir los archivos preparados en VS Code. No hace falta leer funciones completas.
+
+1. app/repository.py, create_transaction, cerca de la línea 65.
+   Señalar la búsqueda por usuario y clave, el hash del contenido y la creación
+   del movimiento. Mostrar enqueue antes de confirmar la misma transacción.
+   Decir: "El movimiento y su evento se guardan juntos."
+2. app/eventing.py, enqueue y accept_event, cerca de las líneas 71 y 78.
+   Decir: "Outbox almacena lo pendiente; Inbox reconoce eventos ya procesados."
+3. app/kafka_transport.py, publish_once y process_message, líneas 115 y 138.
+   Mostrar confirmación de publicación y confirmación de offsets después del efecto.
+4. services/budgets/repository.py, consume, cerca de la línea 95.
+   Mostrar que procesa TransactionRecorded y calcula umbrales.
+5. services/notifications/repository.py, deliver_pending, cerca de la línea 132.
+   Mostrar hasta cinco intentos, espera progresiva, NotificationFailed y recuperación.
+6. services/devices/adapters.py. Mostrar DeviceAdapter, SimulatorAdapter,
+   MeterV1Adapter y CanonicalReading.
+
+QUÉ DECIR SOBRE HEXAGONAL:
+"Ports & Adapters se usa en la integración de dispositivos, donde existen dos
+formatos externos. Los demás servicios no se describen indiscriminadamente como
+hexagonales: tienen su API, lógica y persistencia según su responsabilidad."
+
+BLOQUE 08 · Testing en vivo · 1–2 minutos
+En la ventana CMD del menú:
+- Opción 2: Pytest. En el ensayo: 41 passed y 3 skipped. Los tres omitidos son
+  integraciones PostgreSQL que requieren TEST_DATABASE_URL. La app usa SQLite.
+- Opción 9: Behave/Gherkin. En el ensayo: seis escenarios y 29 pasos aprobados.
+- Opción 1: Postman/Newman contra Azure. En el ensayo: 17 solicitudes y 17
+  aserciones aprobadas, sin fallas. Dura aproximadamente 15 segundos.
+
+QUÉ DECIR:
+"Pytest comprueba reglas y fallas controladas. Gherkin describe escenarios del
+registro financiero. Newman verifica el flujo HTTP público, con Kafka en Azure."
+Si solo hay un minuto, ejecutar opción 1 y abrir el workflow exitoso de Actions.
+No presentar Pytest por sí solo como una prueba end-to-end del broker real.
+
+BLOQUE 09 · Driver 1: QA-04 Integridad · 2 minutos
+En CMD, opción 3, o desde back:
+    .venv\Scripts\python.exe scripts\demostrar_drivers.py --caso integridad
+
+QUÉ DECIR AL INICIAR:
+"Enviaré 100 lecturas distintas de 1500 Wh y después volveré a enviar las mismas
+100. El consumo y el número de registros deben mantenerse después del reenvío."
+
+QUÉ OBSERVAR:
+- URL Azure y X-User-Id nuevo impresos al comenzar.
+- 100 registros iniciales, equivalentes a 150 kWh.
+- Reenvíos HTTP 200 con Idempotent-Replayed true y los mismos identificadores.
+- Resultado: 100 registros únicos y 150 kWh, no 200 registros ni 300 kWh.
+- Ningún movimiento financiero creado por esas lecturas.
+En el ensayo esta prueba tomó aproximadamente 102 segundos.
+
+ARTEFACTO PARA EXPLICAR LA TÁCTICA:
+services/devices/repository.py: búsqueda por dispositivo, fuente e identificador
+y restricción UNIQUE. Relacionarlo con el test de deduplicación.
+Para una versión corta puede ejecutarse --lecturas 5, aclarando que esa ejecución
+corta comprueba cinco lecturas; el registro del ensayo completo conserva las 100.
+
+BLOQUE 10 · Driver 2: QA-03 Disponibilidad · 1–2 minutos
+En CMD, opción 4, o desde back con finanzen-expo iniciado:
+    .venv\Scripts\python.exe scripts\demostrar_drivers.py --caso disponibilidad
+
+QUÉ DECIR:
+"Voy a simular una falla del proveedor de notificaciones en el entorno local
+de ensayo. El registro financiero debe funcionar aunque la entrega falle."
+
+QUÉ OCURRE REALMENTE:
+1. Se activa FINANZEN_NOTIFICATION_SIMULATE_FAILURE=1 en Notification de finanzen-expo.
+2. Se crea presupuesto 100/90 y se registra gasto 90: HTTP 201.
+3. Budget llega a 90 aunque el proveedor falle.
+4. Notification reintenta cinco veces. Tras agotarlas queda failed.
+5. El script muestra NotificationFailed en el topic real de DLQ, con partición y offset.
+6. Se restablece el proveedor y se solicita un retry explícito de esa misma alerta.
+7. La alerta llega a delivered; el movimiento original sigue existiendo una sola vez.
+En el ensayo la recuperación tras restablecer el proveedor fue de unos 7 segundos.
+
+QUÉ DECIR AL FINAL:
+"La falla de entrega no revirtió el gasto. La alerta se conserva y se puede
+recuperar. El retry final fue explícito porque ya se habían agotado los cinco intentos."
+Es una demostración de recuperación de una alerta, no una medición estadística
+del objetivo 95 % de alertas dentro de 60 segundos.
+
+BLOQUE 11 · Driver 3: QA-05 Modificabilidad · 1 minuto
+En CMD, opción 5, o desde back:
+    .venv\Scripts\python.exe scripts\demostrar_drivers.py --caso adaptadores
+
+QUÉ DECIR:
+"Estos dispositivos envían nombres de campos distintos. Sus adaptadores los
+traducen al mismo contrato para que el resto del sistema no dependa del proveedor."
+
+MOSTRAR LOS DOS CUERPOS IMPRESOS:
+simulator: reading_id, value: 1500, unit: Wh, occurred_at.
+meter_v1: sampleId, energyWh: 1500, timestamp.
+Los dos producen value: 1.5, unit: kWh y conservan la fuente.
+La prueba consulta también que no aparezcan movimientos ni presupuestos por ello.
+
+ABRIR EL CÓDIGO:
+services/devices/adapters.py: interfaz, registro ADAPTERS y clases concretas.
+services/devices/models.py: validación de cada formato.
+Prueba de contrato adicional:
+    .venv\Scripts\python.exe -m pytest -q tests/test_sprint_2_3.py::test_vendor_adapter_and_wrong_payload_rejection
+
+SI PREGUNTAN CÓMO AGREGAR UN TERCER PROVEEDOR:
+"Agregaría su modelo de entrada y adaptador, lo registraría en Device Integration
+y ampliaría la prueba de contrato. Financial Records y Budget mantienen su código
+y su contrato. La demo compara dos adaptadores existentes; no simula una carga
+dinámica de plugins nuevos sin cambiar el servicio."
+
+BLOQUE 12 · Extra: Outbox y Kafka sin disponibilidad · 1 minuto
+Si piden demostrar que Outbox funciona realmente, ejecutar opción 6:
+    .venv\Scripts\python.exe scripts\demostrar_drivers.py --caso outbox
+
+El script detiene solamente Kafka de finanzen-expo, registra un gasto HTTP 201
+y muestra outbox.pending >= 1. El presupuesto sigue inicialmente en 0.
+Después inicia Kafka: el presupuesto llega a 90 y la alerta a delivered sin
+volver a registrar el movimiento. El finally restaura Kafka si hay un error.
+Para listar topics y DLQs usar opción 8 del menú.
+La URL de esta prueba es http://127.0.0.1:18080. El Azure público sigue operativo.
+
+BLOQUE 13 · GitHub, sprints y colaboración · 1 minuto
+Abrir repositorio back, Commits, Branches, Pull requests y Actions.
+Sprints 2/3: enseñar la rama feature/sprint-2-3-apis-ui, sus commits y la
+integración conservada en main. Front tiene su propia rama e historial.
+Comparar los archivos services/budgets, services/notifications y services/devices
+con los incrementos funcionales explicados en la app.
+Mostrar commit de Docker/Kafka f92595e, frontend d9af8bd y deployment Azure 4ba9f69.
+
+El Trello abierto corresponde al Sprint 1. Úsalo para enseñar el formato real
+de tarjetas, responsables y estado. Para Sprints 2/3 mostrar sus commits, pruebas
+y artefactos de entrega; ese tablero no se presenta como historial de esos sprints.
+Las contribuciones se explican con autores y PR reales. Darkdren corresponde
+a Rodrigo Oblitas; .mailmap documenta esa equivalencia.
+
+QUÉ DECIR:
+"La trazabilidad del incremento está en las ramas, commits, pruebas y evidencias
+publicadas. Mostraré el autor y el cambio concreto cuando expliquemos cada aporte."
+
+BLOQUE 14 · Despliegue cloud · 1 minuto
+En Azure mostrar el grupo rg-finanzen-cloud y sus seis recursos. Abrir finanzen-vm:
+estado En ejecución, Ubuntu 24.04, Standard_B2s, IP y DNS público.
+En Implementaciones, mostrar Realizado correctamente.
+En CMD o en las capturas originales mostrar contenedores running/healthy,
+health checks, imágenes y logs. La ejecución cloud añade Caddy para HTTPS.
+Abrir la app y un Swagger con URL visible. El profesor puede entrar desde su equipo.
+Las capturas están en report/evidencias/cloud-azure; la carpeta del ZIP ya está organizada.
+
+QUÉ DECIR:
+"La app y las APIs se ejecutan en Azure, con Kafka y persistencia separada.
+No dependen de que mi laptop esté encendida. La VM necesita permanecer activa
+y la suscripción debe conservar crédito estudiantil. Es un nodo de demostración."
+
+BLOQUE 15 · Preguntas frecuentes y respaldo
+¿Dónde está la autenticación?
+El selector usa X-User-Id para una identidad de demostración. No lo presentaré
+como autenticación JWT, MFA o prueba de autorización de producción.
+
+¿Se usa correo o SMS?
+La entrega implementada es in-app. delivered significa que está en la bandeja persistente.
+
+¿Todo es hexagonal?
+El uso concreto de Ports & Adapters está en Device Integration, con dos adaptadores.
+
+¿El consumo es un gasto real?
+Es una estimación. Los movimientos se crean por la operación financiera explícita.
+
+¿Se probó rendimiento con 50 usuarios por diez minutos?
+El ensayo de 100 reenvíos mide integridad. No es una prueba de carga de QA-02.
+
+Si la nube no responde:
+Abrir la app local en http://127.0.0.1:18080 y hacer el recorrido con una identidad
+nueva. Indicar que se está mostrando el mismo stack en el ensayo local; respaldar
+el despliegue con las capturas y resultados reales guardados.
+Si la alerta tarda, esperar y pulsar actualizar; comprobar mes, categoría e identidad.
+Si una prueba falla, leer el error visible. Las pruebas de fallas restauran los servicios
+en finally. Puede restablecerse el ensayo con:
+    set WEB_PORT=18080
+    set KAFKA_PORT=19092
+    set FINANZEN_NOTIFICATION_SIMULATE_FAILURE=0
+    docker compose -p finanzen-expo up -d --wait --wait-timeout 240
+
+VERSIÓN DE DIEZ MINUTOS:
+45 s presentación; 45 s drivers/tácticas; 45 s tecnología; 2 min app;
+45 s código; 1 min disponibilidad; 45 s adaptadores; 30 s integridad corta
+(y mostrar el resultado de las 100 del ensayo); 45 s Newman; 45 s Git/sprints;
+45 s Azure. No leer todo el guion: usarlo como ayuda de navegación.

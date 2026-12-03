@@ -160,11 +160,10 @@ Estas restricciones describen el objetivo académico. La organización del códi
 no acredita por sí sola uso de las herramientas de diagramación ni despliegue
 en alguno de los proveedores de nube.
 
-Actualización de implementación: el backend se publicó en Render Free con
-PostgreSQL Neon Free, por elección del usuario. La
-[configuración y evidencia real](05-implementacion.md) describen ese despliegue.
-CON-05 conserva los proveedores del documento fuente; no se atribuye a esta
-entrega un deployment directo en AWS, Azure o Google Cloud.
+La entrega inicial utilizó Render y PostgreSQL Neon. El despliegue vigente,
+verificado el 3 de diciembre de 2026, ejecuta las cuatro APIs, Kafka y el frontend
+en Microsoft Azure, con SQLite por servicio y HTTPS. La [sección 5.4](05-implementacion.md#54-cloud-architecture-deployment)
+conserva la configuración y evidencia pública que corresponde a CON-05.
 
 ### 4.2.5. Architectural Concerns
 
@@ -249,9 +248,11 @@ Budget → Notification. UML contempla éxito, duplicado y proveedor caído.
 ADR-06 clave idempotente; ADR-07 Outbox; ADR-08 consistencia eventual;
 ADR-09 reintentos y DLQ.
 
-**Revisión:** el diseño conserva el movimiento aunque falle la notificación.
-El código actual implementa idempotencia y resumen local, sin Outbox, Budget
-Service, alertas ni consistencia eventual entre servicios.
+**Revisión de la implementación vigente:** Financial Records, Budget y Notification
+se ejecutan como aplicaciones independientes. El movimiento y TransactionRecorded
+se guardan en la misma transacción; el publicador Outbox y los consumidores Kafka
+implementan la propagación asíncrona, idempotencia, reintentos y DLQ. La prueba de
+disponibilidad conserva el gasto al fallar la entrega y recupera la misma alerta.
 
 ### 4.3.3. Iteration 3: Smart Device Integration and Consumption Telemetry
 
@@ -277,10 +278,13 @@ y Event Publisher; secuencias de conexión, deduplicación y rechazo por revocac
 ADR-10 adaptadores; ADR-11 contrato canónico; ADR-12 `source + readingId`;
 ADR-13 separar estimaciones de transacciones.
 
-**Revisión:** nuevos dispositivos no modifican Budget ni Analysis; se ordena por
-`occurredAt` conservando `receivedAt`. El catálogo inicial llama al evento
-`ReadingNormalized` y el refinamiento `ConsumptionReadingNormalized`; el nombre
-canónico debe acordarse antes de implementar. No hay integración IoT actual.
+**Revisión de la implementación vigente:** Device Integration admite `simulator`
+y `meter_v1` mediante adaptadores al contrato `CanonicalReading`, conserva la
+telemetría en su propia base y publica `ConsumptionReadingNormalized` en Kafka.
+Las lecturas repetidas no duplican consumo y no crean movimientos financieros.
+El ensayo QA-04 verifica 100 lecturas distintas y sus 100 reenvíos; QA-05 compara
+los dos formatos externos contra el mismo contrato, sin modificar Financial Records
+ni Budget. La integración demostrada utiliza dispositivos simulados.
 
 ### 4.3.4. Iteration 4: Security and Identity
 
